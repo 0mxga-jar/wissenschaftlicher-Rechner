@@ -144,8 +144,10 @@ export function installTapGuard(): void {
   window.addEventListener(
     'click',
     (ev) => {
-      // detail 0: Tastatur oder Screenreader, ohne vorherige Berührung
-      if (ev.detail === 0 || startedInDialog || !inDialog(ev.target)) return;
+      // Tastatur und Screenreader klicken ohne vorherige Berührung. Nur an detail = 0 erkennt man sie nicht:
+      // In der Android-App haben auch Fingertipps detail 0, dafür aber einen pointerType.
+      const withoutTouch = ev.detail === 0 && !(ev as PointerEvent).pointerType;
+      if (withoutTouch || startedInDialog || !inDialog(ev.target)) return;
       ev.preventDefault();
       ev.stopPropagation();
     },
