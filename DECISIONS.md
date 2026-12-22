@@ -83,7 +83,7 @@ Kurzprotokoll der Entscheidungen, die beim Bau von **Rechenwerk** autonom getrof
   identischer Breite) – eine gepunktete Null wäre im Schulkontext missverständlich.
 
 ## Qualitätssicherung
-- Rund 400 Unit-Tests (Vitest) für Rechenkern, Editor und Bedienlogik; 146 End-to-End-Tests
+- Rund 400 Unit-Tests (Vitest) für Rechenkern, Editor und Bedienlogik; 148 End-to-End-Tests
   (Playwright) auf 375×812 und 412×915 inklusive Layout-Prüfung, Querformat, kleinem Display und
   Offline-Betrieb.
 - Vor dem Abschluss lief eine **unabhängige Code-Durchsicht** mit ausgeführten Stichproben

@@ -133,6 +133,26 @@ const KEYMAP: Record<string, string> = {
   M: 't:M',
 };
 
+/**
+ * Tasten reagieren schon beim Aufsetzen des Fingers. Öffnet eine Taste einen Dialog, liegt dieser beim Loslassen
+ * unter dem Finger und bekäme den Klick ab. Deshalb zählen in Dialogen nur Klicks, die auch dort begonnen haben.
+ */
+export function installTapGuard(): void {
+  const inDialog = (t: EventTarget | null): boolean => t instanceof Element && !!t.closest('.overlay');
+  let startedInDialog = false;
+  window.addEventListener('pointerdown', (ev) => (startedInDialog = inDialog(ev.target)), true);
+  window.addEventListener(
+    'click',
+    (ev) => {
+      // detail 0: Tastatur oder Screenreader, ohne vorherige Berührung
+      if (ev.detail === 0 || startedInDialog || !inDialog(ev.target)) return;
+      ev.preventDefault();
+      ev.stopPropagation();
+    },
+    true,
+  );
+}
+
 /** Hardware-Tastatur (für Tests am Desktop). */
 export function installKeyboard(): void {
   window.addEventListener('keydown', (ev) => {
