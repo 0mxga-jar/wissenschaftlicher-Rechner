@@ -3,7 +3,7 @@ name: APK bauen
 
 on:
   push:
-    branches: ['**']
+    branches-ignore: [emulator-test]
     tags: ['v*']
   workflow_dispatch:
 
