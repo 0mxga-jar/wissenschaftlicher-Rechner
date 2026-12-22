@@ -39,3 +39,19 @@ if (!isNativeApp() && 'serviceWorker' in navigator && import.meta.env.PROD) {
     if (hadController) toast('Update installiert – beim nächsten Start aktiv.');
   });
 }
+
+for (const t of ['pointerdown', 'pointerup', 'pointercancel', 'touchstart', 'touchend', 'mousedown', 'click'])
+  window.addEventListener(
+    t,
+    (e) =>
+      console.log(
+        'TAPLOG',
+        t,
+        (e as UIEvent).detail,
+        (e as PointerEvent).pointerType,
+        (e.target as Element).outerHTML?.slice(0, 90),
+        Math.round(e.timeStamp),
+        Math.round(performance.now()),
+      ),
+    true,
+  );
