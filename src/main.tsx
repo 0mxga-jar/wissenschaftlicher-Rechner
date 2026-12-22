@@ -6,12 +6,13 @@ import './styles/panels.css';
 import { App } from './ui/App';
 import { app, loadState, applyTheme, toast, update } from './ui/state';
 import { isNativeApp } from './ui/native';
-import { installKeyboard } from './ui/input';
+import { installKeyboard, installTapGuard } from './ui/input';
 import './modes';
 
 loadState();
 applyTheme();
 installKeyboard();
+installTapGuard();
 render(<App />, document.getElementById('app')!);
 
 // Zurück-Taste der Android-App: offenen Dialog schließen

@@ -58,6 +58,23 @@ test('molare Masse aus einer Summenformel', async ({ page }, info) => {
   await expectResult(page, '360,312');
 });
 
+test('Antippen mit dem Finger: der Tipp, der einen Dialog öffnet, löst darin nichts aus', async ({ page }) => {
+  await page.locator('[data-key="shift"]').tap();
+  await page.locator('[data-key="1"]').tap();
+  await page.waitForTimeout(400);
+  await expect(page.getByTestId('mol-formula')).toContainText('Elemente und Anzahl antippen');
+  // im Dialog selbst funktioniert Antippen
+  await page.locator('[data-element="C"]').first().tap();
+  await expect(page.getByTestId('mol-formula')).toHaveText('C');
+  await page.getByTestId('overlay-close').tap();
+  await page.locator('[data-key="cat"]').tap();
+  await page.waitForTimeout(400);
+  await expect(page.getByTestId('catalog')).toBeVisible();
+  await page.locator('[data-action="t:erf("]').tap();
+  await expect(page.getByTestId('catalog')).toHaveCount(0);
+  await expect(page.getByTestId('entry')).toContainText('erf(');
+});
+
 test('Graph unterscheidet f und g ohne Farbe', async ({ page }, info) => {
   await openMode(page, 'table');
   await press(page, 'x', 'sq', 'exe');
