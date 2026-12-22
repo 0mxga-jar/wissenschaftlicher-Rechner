@@ -168,8 +168,7 @@
   width: 100%;
   padding: 8px 12px;
   border-radius: 10px;
-  background: color-mix(in srgb, var(--danger) 13%, transparent);
-  border: 1px solid color-mix(in srgb, var(--danger) 45%, transparent);
+  border: 2px solid var(--danger);
   color: var(--disp-text);
   font-size: 13.5px;
   line-height: 1.3;
@@ -179,19 +178,14 @@
 }
 .errbox strong {
   color: var(--danger);
-  font-size: 12px;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  font-size: 14px;
 }
 
 /* Formelzeile der Formulare */
 .fbar {
   flex: 0 0 auto;
   border-top: 1px solid var(--disp-line);
-  background: color-mix(in srgb, var(--disp-bottom) 60%, #000 8%);
-}
-:root[data-theme='light'] .fbar {
-  background: color-mix(in srgb, var(--disp-bottom) 80%, #fff);
+  background: var(--disp-bottom);
 }
 .fbar-main {
   display: flex;
@@ -302,10 +296,8 @@
 }
 .section-title {
   margin: 10px 0 4px;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 600;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
   color: var(--disp-accent);
 }
 .section-title:first-child {
@@ -349,9 +341,6 @@
 .display .seg-btn.on {
   background: var(--disp-accent);
   color: var(--disp-bottom);
-}
-:root[data-theme='light'] .display .seg-btn.on {
-  color: #fff;
 }
 
 /* CALC / SOLVE */
@@ -407,7 +396,6 @@
   background: var(--sheet);
   border-radius: 20px 20px 0 0;
   border-top: 1px solid var(--line);
-  box-shadow: 0 -16px 40px -12px rgba(0, 0, 0, 0.6);
   animation: sheet-in 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
@@ -492,7 +480,7 @@
 }
 .btn-danger {
   color: var(--danger);
-  border-color: color-mix(in srgb, var(--danger) 50%, var(--line));
+  border-color: var(--danger);
 }
 .btn-big {
   min-height: 54px;
@@ -638,10 +626,8 @@
 }
 .cat-group h3,
 .conv-cols h3 {
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 600;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
   color: var(--accent);
   margin: 0 2px 6px;
 }
@@ -690,6 +676,79 @@
 .const-item .cat-label {
   min-width: 30px;
 }
+/* Molare Masse */
+.mol-head {
+  position: sticky;
+  top: -2px;
+  z-index: 1;
+  margin: 0 -14px 14px;
+  padding: 2px 14px 12px;
+  background: var(--sheet);
+  border-bottom: 1px solid var(--line);
+}
+.mol-out {
+  min-height: 66px;
+}
+.mol-formula {
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.mol-formula .muted {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 400;
+}
+.mol-mass {
+  font-size: 17px;
+  color: var(--muted);
+}
+.mol-keys {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 6px;
+}
+.mol-keys .btn,
+.mol-actions .btn {
+  padding: 0;
+}
+.mol-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr 2fr;
+  gap: 6px;
+  margin-top: 6px;
+}
+.el-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+}
+.el-tile {
+  min-height: 48px;
+  border-radius: 8px;
+  background: var(--panel);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+}
+.el-tile:active {
+  background: var(--text);
+  color: var(--bg);
+}
+.el-tile b {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.15;
+}
+.el-tile small {
+  font-size: 10.5px;
+  color: var(--muted);
+}
+
 .hyp-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1045,15 +1104,9 @@
   color: var(--danger);
 }
 
-/* Graph – Reihenfarben (validiert für beide Display-Flächen) */
+/* Graph: f durchgezogen mit vollen Punkten, g gestrichelt mit hohlen Punkten */
 .graph {
-  --series-f: #3987e5;
-  --series-g: #d95926;
   padding-top: 4px;
-}
-:root[data-theme='light'] .graph {
-  --series-f: #2a78d6;
-  --series-g: #d95926;
 }
 .graph-legend {
   display: flex;
@@ -1076,15 +1129,11 @@
   gap: 5px;
 }
 .graph-swatch {
-  width: 14px;
-  height: 3px;
-  border-radius: 2px;
-}
-.graph-swatch.s-f {
-  background: var(--series-f);
+  width: 20px;
+  border-top: 2.5px solid var(--disp-text);
 }
 .graph-swatch.s-g {
-  background: var(--series-g);
+  border-top-style: dashed;
 }
 .graph-svg {
   display: block;
@@ -1112,21 +1161,22 @@
   stroke-linejoin: round;
   stroke-linecap: round;
 }
-.g-line.s-f {
-  stroke: var(--series-f);
+.g-line {
+  stroke: var(--disp-text);
 }
 .g-line.s-g {
-  stroke: var(--series-g);
+  stroke-dasharray: 6 5;
 }
 .g-dot {
   stroke: var(--disp-bottom);
   stroke-width: 1.5;
 }
 .g-dot.s-f {
-  fill: var(--series-f);
+  fill: var(--disp-text);
 }
 .g-dot.s-g {
-  fill: var(--series-g);
+  fill: var(--disp-bottom);
+  stroke: var(--disp-text);
 }
 .g-hover {
   stroke-width: 2;

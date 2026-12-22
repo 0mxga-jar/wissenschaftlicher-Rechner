@@ -161,7 +161,7 @@ test('helles Design', async ({ page }, info) => {
   await page.getByTestId('overlay-close').click();
   await press(page, 'sin', '4', '5', 'exe');
   const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-  expect(bg).toBe('rgb(233, 237, 242)');
+  expect(bg).toBe('rgb(255, 255, 255)');
   await page.waitForTimeout(250);
   await page.screenshot({ path: `${SHOTS}/${info.project.name}-hell.png` });
 });

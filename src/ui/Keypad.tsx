@@ -1,6 +1,7 @@
 /** Bildschirmtastatur mit SHIFT-/ALPHA-Zweitbelegung. */
 import type { ComponentChildren, VNode } from 'preact';
 import { useRef } from 'preact/hooks';
+import { SI_PREFIXES } from '../core';
 import { app, haptic } from './state';
 
 export interface KeyFace {
@@ -110,32 +111,38 @@ const FUNCTION_ROWS: KeyDef[][] = [
 
 const d = (n: string, shift?: KeyFace, alpha?: KeyFace): KeyDef => ({ id: n, cls: 'num', main: f(`t:${n}`, n), shift, alpha });
 
+/** ALPHA + Ziffer: SI-Vorsätze, von 1 = Femto bis 9 = Tera der Größe nach */
+const si = (digit: number): KeyFace => {
+  const p = SI_PREFIXES[digit - 1];
+  return f(`t:@${p.id}`, p.label, p.name);
+};
+
 const NUMERIC_ROWS: KeyDef[][] = [
   [
-    d('7'),
-    d('8'),
-    d('9'),
+    d('7', f('t:sec(', 'sec', 'Sekans'), si(7)),
+    d('8', f('t:csc(', 'csc', 'Kosekans'), si(8)),
+    d('9', f('t:cot(', 'cot', 'Kotangens'), si(9)),
     { id: 'del', cls: 'del', main: f('del', 'DEL', 'Löschen'), repeat: true },
     { id: 'ac', cls: 'del', main: f('ac', 'AC', 'Alles löschen') },
   ],
   [
-    d('4'),
-    d('5'),
-    d('6'),
+    d('4', f('t:lb(', 'log₂', 'Logarithmus zur Basis 2'), si(4)),
+    d('5', f('t:Γ(', 'Γ', 'Gammafunktion'), si(5)),
+    d('6', f('t:erf(', 'erf', 'Fehlerfunktion'), si(6)),
     { id: 'mul', cls: 'op', main: f('t:×', '×', 'mal'), shift: f('t:nPr', 'nPr'), alpha: f('t:ggT(', 'ggT') },
     { id: 'div', cls: 'op', main: f('t:÷', '÷', 'geteilt'), shift: f('t:nCr', 'nCr'), alpha: f('t:÷R', '÷R', 'Division mit Rest') },
   ],
   [
-    d('1'),
-    d('2'),
-    d('3'),
+    d('1', f('molar', 'M(…)', 'Molare Masse'), si(1)),
+    d('2', f('t:Min(', 'Min', 'Kleinster Wert'), si(2)),
+    d('3', f('t:Max(', 'Max', 'Größter Wert'), si(3)),
     { id: 'add', cls: 'op', main: f('t:+', '+', 'plus'), shift: f('t:Pol(', 'Pol'), alpha: f('t:kgV(', 'kgV') },
     { id: 'sub', cls: 'op', main: f('t:-', '−', 'minus'), shift: f('t:Rec(', 'Rec'), alpha: f('t:Int(', 'Int') },
   ],
   [
     d('0', f('t:Rnd(', 'Rnd')),
     { id: 'dot', cls: 'num', main: f('t:.', ',', 'Komma'), shift: f('t:Ran#', 'Ran#'), alpha: f('t:RanInt(', 'RanInt') },
-    { id: 'exp', cls: 'num', main: f('t:ᴇ', <span class="ki-exp">×10<sup><i>x</i></sup></span>, 'mal zehn hoch') },
+    { id: 'exp', cls: 'num', main: f('t:ᴇ', <span class="ki-exp">×10<sup><i>x</i></sup></span>, 'mal zehn hoch'), shift: f('eng', 'ENG', 'Technische Schreibweise') },
     { id: 'ans', cls: 'num', main: f('t:Ans', 'Ans'), shift: f('t:%', '%', 'Prozent'), alpha: f('t:PreAns', 'PreAns') },
     { id: 'exe', cls: 'eq', main: f('exe', '=', 'Ergebnis'), shift: f('approx', '≈', 'Dezimales Ergebnis') },
   ],

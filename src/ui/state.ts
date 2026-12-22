@@ -16,6 +16,7 @@ import {
   type Value,
   type Term,
 } from '../core';
+import { nativeTheme } from './native';
 
 export type ModeId =
   | 'calc'
@@ -63,6 +64,7 @@ export type Overlay =
   | { kind: 'catalog' }
   | { kind: 'const' }
   | { kind: 'conv' }
+  | { kind: 'molar' }
   | { kind: 'hyp' }
   | { kind: 'vars'; purpose: 'sto' | 'rcl' }
   | { kind: 'help' };
@@ -136,6 +138,7 @@ export function formatLabel(): string {
   const s = app.settings;
   if (s.numMode === 'fix') return `Fix ${s.fixDigits}`;
   if (s.numMode === 'sci') return `Sci ${s.sciDigits}`;
+  if (s.numMode === 'eng') return 'Eng';
   return s.numMode === 'norm1' ? 'Norm 1' : 'Norm 2';
 }
 
@@ -267,7 +270,8 @@ export function resetAll(scope: 'settings' | 'memory' | 'all'): void {
 }
 
 export function applyTheme(): void {
+  nativeTheme(app.settings.theme === 'dark');
   document.documentElement.dataset.theme = app.settings.theme;
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', app.settings.theme === 'dark' ? '#0b0f14' : '#e9edf2');
+  if (meta) meta.setAttribute('content', app.settings.theme === 'dark' ? '#000000' : '#ffffff');
 }

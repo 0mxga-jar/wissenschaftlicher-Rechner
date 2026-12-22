@@ -1,5 +1,7 @@
 /** Token-Verzeichnis des Formeleditors: Anzeige-Beschriftung und Quelltext für den Parser. */
 import { CONSTANTS, unitLabel } from '../core/constants';
+import { MOLAR_PREFIX, decodeFormula, formulaLabel } from '../core/chemistry';
+import { SI_PREFIXES } from '../core/format';
 
 export type TokClass = 'num' | 'op' | 'fn' | 'var' | 'sym' | 'unit' | 'word';
 
@@ -46,6 +48,7 @@ def('Ran#', 'Ran#', 'Ran#', 'fn');
 def('@deg', '°', '@deg', 'unit');
 def('@rad', 'ʳ', '@rad', 'unit');
 def('@gra', 'ᵍ', '@gra', 'unit');
+for (const p of SI_PREFIXES) def(`@${p.id}`, p.label, `@${p.id}`, 'unit');
 for (const v of ['A', 'B', 'C', 'D', 'E', 'F', 'M', 'x', 'y', 'z']) def(v, v, v, 'var');
 
 /** Funktionen: Token-ID (= Quelltext inkl. Klammer) → Beschriftung */
@@ -62,7 +65,14 @@ const FUNCTIONS: Record<string, string> = {
   'asinh(': 'sinh⁻¹(',
   'acosh(': 'cosh⁻¹(',
   'atanh(': 'tanh⁻¹(',
+  'sec(': 'sec(',
+  'csc(': 'csc(',
+  'cot(': 'cot(',
   'log(': 'log(',
+  'lb(': 'log₂(',
+  'Γ(': 'Γ(',
+  'erf(': 'erf(',
+  'erfc(': 'erfc(',
   'ln(': 'ln(',
   'Abs(': 'Abs(',
   'ggT(': 'ggT(',
@@ -113,6 +123,9 @@ for (const c of CONSTANTS) def(`$${c.id}`, c.symbol, `$${c.id}`, 'var');
 function lookup(id: string): TokDef {
   const d = DEFS[id];
   if (d) return d;
+  if (id.startsWith(`$${MOLAR_PREFIX}`)) {
+    return { label: `M(${formulaLabel(decodeFormula(id.slice(MOLAR_PREFIX.length + 1)))})`, src: id, cls: 'fn' };
+  }
   if (id.startsWith('@') && id.includes('>')) {
     const [from, to] = id.slice(1).split('>');
     return { label: `${unitLabel(from)}▸${unitLabel(to)}`, src: id, cls: 'unit' };
@@ -139,4 +152,7 @@ export function tokenSrc(id: string): string {
 }
 
 /** Tokens, nach denen ein Ergebnis mit „Ans“ fortgesetzt wird (Operatoren und nachgestellte Zeichen). */
-export const CONTINUES_WITH_ANS = new Set(['+', '-', '×', '÷', '÷R', '!', '%', 'nPr', 'nCr', '∠', '•', '°', '@deg', '@rad', '@gra', 'and', 'or', 'xor', 'xnor']);
+export const CONTINUES_WITH_ANS = new Set([
+  ...SI_PREFIXES.map((p) => `@${p.id}`),
+  '+', '-', '×', '÷', '÷R', '!', '%', 'nPr', 'nCr', '∠', '•', '°', '@deg', '@rad', '@gra', 'and', 'or', 'xor', 'xnor',
+]);

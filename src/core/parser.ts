@@ -47,6 +47,9 @@ export const FUNCTION_NAMES: Record<string, string> = {
   arccos: 'acos',
   arctan: 'atan',
   sinh: 'sinh',
+  sec: 'sec',
+  csc: 'csc',
+  cot: 'cot',
   cosh: 'cosh',
   tanh: 'tanh',
   asinh: 'asinh',
@@ -54,6 +57,10 @@ export const FUNCTION_NAMES: Record<string, string> = {
   atanh: 'atanh',
   log: 'log',
   ln: 'ln',
+  lb: 'lb',
+  Γ: 'gamma',
+  erf: 'erf',
+  erfc: 'erfc',
   exp: 'exp',
   sqrt: 'sqrt',
   '√': 'sqrt',
@@ -290,6 +297,19 @@ function tokenize(src: string, opts: ParseOptions): Tok[] {
   return toks;
 }
 
+/** SI-Vorsätze hinter einer Zahl (@si_k = ×10³) */
+const SI_EXPONENTS: Record<string, number> = {
+  si_f: -15,
+  si_p: -12,
+  si_n: -9,
+  si_u: -6,
+  si_m: -3,
+  si_k: 3,
+  si_M: 6,
+  si_G: 9,
+  si_T: 12,
+};
+
 class Parser {
   private i = 0;
   constructor(private toks: Tok[]) {}
@@ -440,6 +460,11 @@ class Parser {
         } else break;
       } else if (t.k === 'unit') {
         this.next();
+        const si = SI_EXPONENTS[t.v];
+        if (si !== undefined) {
+          node = { t: 'bin', op: '*', a: node, b: this.pow10(si) };
+          continue;
+        }
         if (t.v !== 'deg' && t.v !== 'rad' && t.v !== 'gra') syntax('Unbekannte Winkeleinheit.', t.pos);
         node = { t: 'post', op: t.v, a: node };
       } else if (t.k === 'conv') {

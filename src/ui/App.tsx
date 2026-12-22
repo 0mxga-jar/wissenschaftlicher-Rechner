@@ -1,6 +1,6 @@
 /** App-Gerüst: Kopfzeile, Anzeige, Kontextleiste, Tastatur, Dialoge. */
 import type { VNode } from 'preact';
-import { app, useApp, update, formatLabel, haptic } from './state';
+import { app, useApp, update, formatLabel, haptic, applyTheme } from './state';
 import { Keypad } from './Keypad';
 import { pressKey, pressAction } from './input';
 import { OverlayHost } from './overlays';
@@ -90,11 +90,27 @@ export function App(): VNode {
             <path d="M7 10h.01M11 10h.01M15 10h.01M7 14h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
           </svg>
         </button>
+        <button
+          type="button"
+          class="tb-btn tb-icon"
+          data-testid="theme-button"
+          aria-label={app.settings.theme === 'dark' ? 'Heller Modus' : 'Dunkler Modus'}
+          onClick={() => {
+            app.settings.theme = app.settings.theme === 'dark' ? 'light' : 'dark';
+            applyTheme();
+            update();
+          }}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8" />
+            <path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor" />
+          </svg>
+        </button>
         <button type="button" class="tb-btn tb-icon" data-testid="setup-button" aria-label="Einstellungen" onClick={() => pressAction('setup')}>
           <svg viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8" />
             <path
-              d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"
+              d="M4 8h8M18 8h2M4 16h2M12 16h8M15 5.4a2.6 2.6 0 1 1 0 5.2a2.6 2.6 0 1 1 0-5.2ZM9 13.4a2.6 2.6 0 1 1 0 5.2a2.6 2.6 0 1 1 0-5.2Z"
+              fill="none"
               stroke="currentColor"
               stroke-width="1.8"
               stroke-linecap="round"

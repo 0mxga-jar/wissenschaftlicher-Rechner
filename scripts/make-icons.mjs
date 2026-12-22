@@ -8,44 +8,21 @@ import { dirname, join } from 'node:path';
 const out = join(dirname(fileURLToPath(import.meta.url)), '..', 'public', 'icons');
 mkdirSync(out, { recursive: true });
 
-/** Motiv: getöntes Display mit Wurzelzeichen und x, darunter acht Tasten. */
+/** Motiv: √x, weiß auf schwarz (dieselben Pfade wie im Icon der Android-App). */
 const artwork = `
-  <rect x="72" y="70" width="368" height="172" rx="38" fill="url(#disp)" stroke="#23403a" stroke-width="4"/>
-  <path d="M120 170 l24 -11 l33 60 l39 -118 h168" fill="none" stroke="#5eead4" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M258 148 l58 64 M316 148 l-58 64" fill="none" stroke="#ecfff8" stroke-width="17" stroke-linecap="round"/>
-  <g>
-    <rect x="72" y="278" width="80" height="68" rx="20" fill="none" stroke="#f6b93b" stroke-width="7"/>
-    <rect x="168" y="278" width="80" height="68" rx="20" fill="#2a3442"/>
-    <rect x="264" y="278" width="80" height="68" rx="20" fill="#2a3442"/>
-    <rect x="360" y="278" width="80" height="68" rx="20" fill="#27395c"/>
-    <rect x="72" y="366" width="80" height="68" rx="20" fill="#2a3442"/>
-    <rect x="168" y="366" width="80" height="68" rx="20" fill="#2a3442"/>
-    <rect x="264" y="366" width="80" height="68" rx="20" fill="#2a3442"/>
-    <rect x="360" y="366" width="80" height="68" rx="20" fill="#35d6a4"/>
-    <path d="M385 392 h30 M385 408 h30" stroke="#04261b" stroke-width="8" stroke-linecap="round"/>
-    <path d="M385 312 h30 M400 297 v30" stroke="#a8c8ff" stroke-width="8" stroke-linecap="round"/>
+  <g fill="none" stroke="#fff" stroke-width="34" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M84 276 L128 254 L188 384 L252 138 H436"/>
+    <path d="M288 222 L392 366 M392 222 L288 366"/>
   </g>`;
-
-const defs = `
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#18222d"/>
-      <stop offset="1" stop-color="#0a0e13"/>
-    </linearGradient>
-    <linearGradient id="disp" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#142924"/>
-      <stop offset="1" stop-color="#0d1b18"/>
-    </linearGradient>
-  </defs>`;
 
 const svg = (kind) => {
   const bg =
     kind === 'rounded'
-      ? '<rect width="512" height="512" rx="114" fill="url(#bg)"/>'
-      : '<rect width="512" height="512" fill="url(#bg)"/>';
+      ? '<rect width="512" height="512" rx="114" fill="#000"/>'
+      : '<rect width="512" height="512" fill="#000"/>';
   // maskierbare Icons: Motiv in die sichere Zone (mittlere 80 %) verkleinern
   const inner = kind === 'maskable' ? `<g transform="translate(256 256) scale(0.78) translate(-256 -256)">${artwork}</g>` : artwork;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">${defs}${bg}${inner}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">${bg}${inner}</svg>`;
 };
 
 writeFileSync(join(out, 'icon.svg'), svg('rounded'));

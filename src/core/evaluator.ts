@@ -17,6 +17,9 @@ import {
   rLog10,
   rLogB,
   rFact,
+  rGamma,
+  rErf,
+  rErfc,
   rPerm,
   rComb,
   rGcd,
@@ -253,6 +256,23 @@ scalar1('tanh', 'tanh', (x) => rTanh(x), (z) => cTanh(z));
 real1('asinh', 'sinh⁻¹', (x) => rAsinh(x));
 real1('acosh', 'cosh⁻¹', (x) => rAcosh(x));
 real1('atanh', 'tanh⁻¹', (x) => rAtanh(x));
+/** Kehrwert einer Winkelfunktion; an ihren Nullstellen nicht definiert. */
+function reciprocal(v: Real, what: string): Real {
+  if (v.isZero()) throw new CalcError('DOMAIN', `Der ${what} ist an dieser Stelle nicht definiert.`);
+  return rDiv(Real.ONE, v);
+}
+scalar1('sec', 'sec', (x, c) => reciprocal(rCos(x, c.angle), 'Sekans'), (z) => cDiv(Real.ONE, cCos(z)));
+scalar1('csc', 'csc', (x, c) => reciprocal(rSin(x, c.angle), 'Kosekans'), (z) => cDiv(Real.ONE, cSin(z)));
+scalar1(
+  'cot',
+  'cot',
+  (x, c) => rMul(rCos(x, c.angle), reciprocal(rSin(x, c.angle), 'Kotangens')),
+  (z) => cDiv(cCos(z), cSin(z)),
+);
+real1('lb', 'log₂', (x) => rLogB(Real.int(2), x));
+real1('gamma', 'Γ', (x) => rGamma(x));
+real1('erf', 'erf', (x) => rErf(x));
+real1('erfc', 'erfc', (x) => rErfc(x));
 scalar1('exp', 'e^', (x) => rExp(x), (z) => cExp(z));
 scalar1(
   'ln',

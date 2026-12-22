@@ -387,7 +387,7 @@ function View(): VNode {
 }
 
 function onKey(action: string): boolean {
-  if (['std', 'mixedToggle', 'dms', 'fact'].includes(action)) return true;
+  if (['std', 'mixedToggle', 'dms', 'fact', 'eng'].includes(action)) return true;
   if (tab !== 'def') {
     if (action === 'ac' || action === 'exe') {
       tab = 'def';

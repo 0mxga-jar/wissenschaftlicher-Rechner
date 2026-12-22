@@ -99,7 +99,8 @@ export function isInputAction(action: string): boolean {
   );
 }
 
-export type ResultView = 'std' | 'dms' | 'fact';
+/** eng = Zehnerpotenz in Dreierschritten, si = mit SI-Vorsatz */
+export type ResultView = 'std' | 'dms' | 'fact' | 'eng' | 'si';
 
 export interface Entry {
   row: MRow;
@@ -277,6 +278,13 @@ export class CalcSession {
           return true;
         }
         return this.input('t:°');
+      }
+      case 'eng': {
+        const s = this.shown;
+        if (s && s.value && s.value.kind === 'real') {
+          this.view = this.view === 'eng' ? 'si' : this.view === 'si' ? 'std' : 'eng';
+        } else toast('ENG: erst ein Ergebnis berechnen.');
+        return true;
       }
       case 'fact': {
         const s = this.shown;
