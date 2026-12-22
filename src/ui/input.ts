@@ -140,14 +140,23 @@ const KEYMAP: Record<string, string> = {
 export function installTapGuard(): void {
   const inDialog = (t: EventTarget | null): boolean => t instanceof Element && !!t.closest('.overlay');
   let startedInDialog = false;
-  window.addEventListener('pointerdown', (ev) => (startedInDialog = inDialog(ev.target)), true);
+  let lastTouch = -Infinity;
+  window.addEventListener(
+    'pointerdown',
+    (ev) => {
+      startedInDialog = inDialog(ev.target);
+      lastTouch = performance.now();
+    },
+    true,
+  );
+  window.addEventListener('pointerup', () => (lastTouch = performance.now()), true);
   window.addEventListener(
     'click',
     (ev) => {
-      // Tastatur und Screenreader klicken ohne vorherige Berührung. Nur an detail = 0 erkennt man sie nicht:
-      // In der Android-App haben auch Fingertipps detail 0, dafür aber einen pointerType.
-      const withoutTouch = ev.detail === 0 && !(ev as PointerEvent).pointerType;
-      if (withoutTouch || startedInDialog || !inDialog(ev.target)) return;
+      // Klicks von Tastatur und Screenreader kommen ohne Berührung davor. Am Ereignis selbst ist das nicht
+      // zuverlässig zu erkennen: detail und pointerType unterscheiden sich je nach Browser und WebView.
+      const fromTouch = performance.now() - lastTouch < 1000;
+      if (!fromTouch || startedInDialog || !inDialog(ev.target)) return;
       ev.preventDefault();
       ev.stopPropagation();
     },
