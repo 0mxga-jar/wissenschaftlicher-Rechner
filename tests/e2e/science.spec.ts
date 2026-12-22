@@ -63,16 +63,9 @@ test('Antippen mit dem Finger: der Tipp, der einen Dialog öffnet, löst darin n
   await page.locator('[data-key="1"]').tap();
   await page.waitForTimeout(400);
   await expect(page.getByTestId('mol-formula')).toContainText('Elemente und Anzahl antippen');
-  // Android-App: derselbe Klick kommt dort mit detail 0 an
-  const click = (pointerType: string) =>
-    page
-      .locator('[data-element="K"]')
-      .first()
-      .evaluate((el, p) => el.dispatchEvent(new PointerEvent('click', { pointerType: p, bubbles: true, cancelable: true })), pointerType);
-  await click('touch');
-  await expect(page.getByTestId('mol-formula')).toContainText('Elemente und Anzahl antippen');
   // Screenreader und Tastatur klicken ohne Berührung
-  await click('');
+  await page.waitForTimeout(1000);
+  await page.locator('[data-element="K"]').first().dispatchEvent('click');
   await expect(page.getByTestId('mol-formula')).toHaveText('K');
   await page.locator('[data-mol="ac"]').tap();
   // im Dialog selbst funktioniert Antippen
@@ -81,6 +74,10 @@ test('Antippen mit dem Finger: der Tipp, der einen Dialog öffnet, löst darin n
   await page.getByTestId('overlay-close').tap();
   await page.locator('[data-key="cat"]').tap();
   await page.waitForTimeout(400);
+  await expect(page.getByTestId('catalog')).toBeVisible();
+  // Android-App: Klicks kommen dort ohne detail und in alten Versionen auch ohne pointerType an
+  await page.locator('[data-key="cat"]').dispatchEvent('pointerdown', { pointerType: 'touch' });
+  await page.locator('[data-action="t:erfc("]').dispatchEvent('click');
   await expect(page.getByTestId('catalog')).toBeVisible();
   await page.locator('[data-action="t:erf("]').tap();
   await expect(page.getByTestId('catalog')).toHaveCount(0);
