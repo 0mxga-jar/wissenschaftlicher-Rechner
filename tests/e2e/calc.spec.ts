@@ -230,6 +230,13 @@ test.describe('Einstellungen', () => {
     await expect(page.getByTestId('ind-angle')).toHaveText('DEG');
   });
 
+  test('Hell und Dunkel lassen sich in der Kopfzeile umschalten', async ({ page }) => {
+    await page.getByTestId('theme-button').click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+    await page.getByTestId('theme-button').click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  });
+
   test('Einstellungen, Variablen und Verlauf bleiben nach Neustart erhalten', async ({ page }) => {
     await page.getByTestId('ind-angle').click();
     await type(page, '6×7=');

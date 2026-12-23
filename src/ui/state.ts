@@ -16,6 +16,7 @@ import {
   type Value,
   type Term,
 } from '../core';
+import { nativeTheme } from './native';
 
 export type ModeId =
   | 'calc'
@@ -267,7 +268,8 @@ export function resetAll(scope: 'settings' | 'memory' | 'all'): void {
 }
 
 export function applyTheme(): void {
+  nativeTheme(app.settings.theme === 'dark');
   document.documentElement.dataset.theme = app.settings.theme;
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', app.settings.theme === 'dark' ? '#0b0f14' : '#e9edf2');
+  if (meta) meta.setAttribute('content', app.settings.theme === 'dark' ? '#000000' : '#ffffff');
 }

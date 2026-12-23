@@ -1,0 +1,52 @@
+# Testet und baut die Android-App. Auf dem Standard-Branch liegt die fertige APK danach unter Releases.
+name: APK bauen
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    name: Testen, bauen, veröffentlichen
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - name: APK
+        run: ./gradlew assembleRelease
+        working-directory: android
+      - name: APK bereitlegen
+        run: |
+          cp android/app/build/outputs/apk/release/app-release.apk Rechenwerk.apk
+          ls -l Rechenwerk.apk
+          "$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/apksigner" verify --print-certs Rechenwerk.apk
+      - name: Als Release veröffentlichen
+        if: github.ref_name == github.event.repository.default_branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="$(node -p "require('./package.json').version")"
+          if gh release view "v$version" >/dev/null 2>&1; then
+            gh release upload "v$version" Rechenwerk.apk --clobber
+          else
+            gh release create "v$version" Rechenwerk.apk --target "$GITHUB_SHA" --title "Rechenwerk $version" \
+              --notes "Rechenwerk.apk auf dem Handy antippen, herunterladen und öffnen."
+          fi

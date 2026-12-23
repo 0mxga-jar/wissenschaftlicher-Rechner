@@ -1,6 +1,6 @@
 /** App-Gerüst: Kopfzeile, Anzeige, Kontextleiste, Tastatur, Dialoge. */
 import type { VNode } from 'preact';
-import { app, useApp, update, formatLabel, haptic } from './state';
+import { app, useApp, update, formatLabel, haptic, applyTheme } from './state';
 import { Keypad } from './Keypad';
 import { pressKey, pressAction } from './input';
 import { OverlayHost } from './overlays';
@@ -88,6 +88,22 @@ export function App(): VNode {
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <rect x="3" y="6" width="18" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8" />
             <path d="M7 10h.01M11 10h.01M15 10h.01M7 14h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </button>
+        <button
+          type="button"
+          class="tb-btn tb-icon"
+          data-testid="theme-button"
+          aria-label={app.settings.theme === 'dark' ? 'Heller Modus' : 'Dunkler Modus'}
+          onClick={() => {
+            app.settings.theme = app.settings.theme === 'dark' ? 'light' : 'dark';
+            applyTheme();
+            update();
+          }}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8" />
+            <path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor" />
           </svg>
         </button>
         <button type="button" class="tb-btn tb-icon" data-testid="setup-button" aria-label="Einstellungen" onClick={() => pressAction('setup')}>

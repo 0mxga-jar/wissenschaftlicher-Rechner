@@ -1045,15 +1045,11 @@
   color: var(--danger);
 }
 
-/* Graph – Reihenfarben (validiert für beide Display-Flächen) */
+/* Graph – ohne Farbe unterscheidbar: f durchgezogen, g grau und gestrichelt */
 .graph {
-  --series-f: #3987e5;
-  --series-g: #d95926;
+  --series-f: var(--disp-text);
+  --series-g: var(--disp-muted);
   padding-top: 4px;
-}
-:root[data-theme='light'] .graph {
-  --series-f: #2a78d6;
-  --series-g: #d95926;
 }
 .graph-legend {
   display: flex;
@@ -1084,7 +1080,7 @@
   background: var(--series-f);
 }
 .graph-swatch.s-g {
-  background: var(--series-g);
+  background: repeating-linear-gradient(90deg, var(--series-g) 0 4px, transparent 4px 6px);
 }
 .graph-svg {
   display: block;
@@ -1117,6 +1113,7 @@
 }
 .g-line.s-g {
   stroke: var(--series-g);
+  stroke-dasharray: 6 5;
 }
 .g-dot {
   stroke: var(--disp-bottom);

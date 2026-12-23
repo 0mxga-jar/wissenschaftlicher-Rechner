@@ -241,7 +241,7 @@ function Setup(): VNode {
         <summary>Kurzanleitung</summary>
         <ul>
           <li>
-            <b>SHIFT</b> und <b>ALPHA</b> wählen die Zweitbelegung, die klein über jeder Taste steht (gelb bzw. violett).
+            <b>SHIFT</b> und <b>ALPHA</b> wählen die Zweitbelegung, die klein über jeder Taste steht (links bzw. rechts).
           </li>
           <li>
             <b>MENU</b> wechselt zwischen den zwölf Modi. <b>KAT</b> zeigt alle Funktionen, SHIFT + KAT die Konstanten, ALPHA + KAT
@@ -277,7 +277,7 @@ function Setup(): VNode {
 // ───────────────────────────── Katalog ─────────────────────────────
 
 interface CatItem {
-  label: string;
+  label: ComponentChildren;
   desc: string;
   action: string;
 }
@@ -296,11 +296,11 @@ const CATALOG: Array<{ title: string; items: CatItem[] }> = [
     title: 'Potenzen, Wurzeln, Logarithmen',
     items: [
       { label: '|x|', desc: 'Betrag', action: 'p:abs' },
-      { label: 'ⁿ√', desc: 'n-te Wurzel', action: 'p:root' },
+      { label: <span><sup>n</sup>√</span>, desc: 'n-te Wurzel', action: 'p:root' },
       { label: '∛', desc: 'Kubikwurzel', action: 'cbrt' },
-      { label: 'logₐ', desc: 'Logarithmus zur Basis a', action: 'p:logb' },
-      { label: '10ˣ', desc: 'Zehnerpotenz', action: 'pow10' },
-      { label: 'eˣ', desc: 'e-Funktion', action: 'epow' },
+      { label: <span>log<sub>a</sub></span>, desc: 'Logarithmus zur Basis a', action: 'p:logb' },
+      { label: <span>10<sup>x</sup></span>, desc: 'Zehnerpotenz', action: 'pow10' },
+      { label: <span>e<sup>x</sup></span>, desc: 'e-Funktion', action: 'epow' },
       { label: 'a b/c', desc: 'Gemischter Bruch', action: 'p:mixed' },
     ],
   },
@@ -319,8 +319,8 @@ const CATALOG: Array<{ title: string; items: CatItem[] }> = [
     title: 'Winkel und Koordinaten',
     items: [
       { label: '°', desc: 'Winkelangabe in Grad', action: 't:@deg' },
-      { label: 'ʳ', desc: 'Winkelangabe im Bogenmaß', action: 't:@rad' },
-      { label: 'ᵍ', desc: 'Winkelangabe in Neugrad', action: 't:@gra' },
+      { label: <sup>r</sup>, desc: 'Winkelangabe im Bogenmaß', action: 't:@rad' },
+      { label: <sup>g</sup>, desc: 'Winkelangabe in Neugrad', action: 't:@gra' },
       { label: '°′″', desc: 'Grad, Minuten, Sekunden', action: 'dms' },
       { label: 'Pol(', desc: 'Kartesisch → polar: Pol(x;y)', action: 't:Pol(' },
       { label: 'Rec(', desc: 'Polar → kartesisch: Rec(r;θ)', action: 't:Rec(' },

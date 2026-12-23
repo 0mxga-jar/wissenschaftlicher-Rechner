@@ -7,8 +7,10 @@ Kurzprotokoll der Entscheidungen, die beim Bau von **Rechenwerk** autonom getrof
   Gehäuse-Nachbildungen anderer Hersteller; nur die *Funktionsweise* (Natural Display, Modi-Menü,
   SHIFT/ALPHA) orientiert sich an üblichen Oberstufen-Schulrechnern.
 - Ein separater Frontend-Design-Skill war in der Arbeitsumgebung nicht verfügbar; das Design folgt
-  daher eigenen Leitlinien (dunkles Standard-Theme, getöntes Display, IBM Plex Sans/Mono, farblich
-  gruppierte Tasten, große Touch-Flächen).
+  daher eigenen Leitlinien (dunkles Standard-Theme, abgesetztes Display, IBM Plex Sans/Mono, gruppierte
+  Tasten, große Touch-Flächen).
+- **Seit 2.0 nur noch Schwarz, Weiß und Grau.** Aufbau und Form sind unverändert, ausgetauscht wurden die
+  Farbwerte. Tastengruppen unterscheiden sich in der Helligkeit, „=“ ist die einzige voll gefüllte Taste.
 
 ## Technik
 - **Vite + TypeScript + Preact** (3 kB) für die Oberfläche; keine Server-Komponente.
@@ -53,7 +55,7 @@ Kurzprotokoll der Entscheidungen, die beim Bau von **Rechenwerk** autonom getrof
 - **MENU und Einstellungen in der Kopfzeile**, Statusanzeigen (DEG/RAD/GRA, Zahlenformat, M, SHIFT/ALPHA)
   im Display wie bei einem echten Rechner. Antippen von „DEG“ schaltet die Winkeleinheit direkt um.
 - **Tastenlayout** eigenständig: Steuerzeile (SHIFT, ALPHA, Cursor), vier Funktionszeilen, Ziffernblock
-  mit DEL/AC und Operatoren rechts. SHIFT = gelb, ALPHA = violett.
+  mit DEL/AC und Operatoren rechts. SHIFT-Belegung links, ALPHA-Belegung rechts in Grau.
 - **Kontextleiste** über der Tastatur mit den Zusatzfunktionen des jeweiligen Modus (z. B. i und ∠,
   MatA…MatD, and/or/xor, Summe/Mittel) – so bleibt die Tastatur in allen Modi gleich.
 - **Formular-Modi** (Matrizen-Editor, Statistik, Verteilungen, Gleichungen, Ungleichungen, Verhältnis,
@@ -64,10 +66,13 @@ Kurzprotokoll der Entscheidungen, die beim Bau von **Rechenwerk** autonom getrof
 - **hyp** öffnet eine kleine Auswahl der sechs Hyperbelfunktionen.
 - In der **Tabellenkalkulation** springt „=“ nach unten, in allen anderen Formularen zum nächsten Feld.
 - **Querformat:** Display links, Tastatur (Funktions- und Ziffernblock nebeneinander) rechts.
-- Der Graph der Wertetabelle verwendet ein auf Farbfehlsichtigkeit geprüftes Farbpaar (Blau/Orange),
+- Der Graph der Wertetabelle zeichnet f durchgezogen und g grau gestrichelt, dazu
   Legende, Ablesen per Fingertipp und die Wertetabelle als gleichwertige Tabellenansicht.
 
 ## Lieferung
+- **Android-App als WebView-Hülle statt Neubau in Kotlin.** Der Rechenkern ist umfangreich getestet; ein
+  zweiter Kern in einer anderen Sprache müsste jede Rechenregel noch einmal beweisen. Die Hülle liefert alle
+  Dateien aus der APK, hat keine Internet-Berechtigung und passt Statusleiste und Zurück-Taste an.
 - `dist/` und `release/rechenwerk-dist.zip` liegen **mit im Repository**, damit der fertige Build ohne
   Entwicklungsumgebung heruntergeladen und z. B. per Drag & Drop bei Netlify veröffentlicht werden kann.
 - Der GitHub-Actions-Workflow testet und baut auf jedem Branch, veröffentlicht aber nur vom
@@ -76,7 +81,7 @@ Kurzprotokoll der Entscheidungen, die beim Bau von **Rechenwerk** autonom getrof
   identischer Breite) – eine gepunktete Null wäre im Schulkontext missverständlich.
 
 ## Qualitätssicherung
-- Rund 390 Unit-Tests (Vitest) für Rechenkern, Editor und Bedienlogik; 134 End-to-End-Tests
+- Rund 390 Unit-Tests (Vitest) für Rechenkern, Editor und Bedienlogik; 138 End-to-End-Tests
   (Playwright) auf 375×812 und 412×915 inklusive Layout-Prüfung, Querformat, kleinem Display und
   Offline-Betrieb.
 - Vor dem Abschluss lief eine **unabhängige Code-Durchsicht** mit ausgeführten Stichproben

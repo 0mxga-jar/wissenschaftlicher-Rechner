@@ -4,20 +4,30 @@ import './styles/base.css';
 import './styles/math.css';
 import './styles/panels.css';
 import { App } from './ui/App';
-import { loadState, applyTheme, toast } from './ui/state';
-import { installKeyboard } from './ui/input';
+import { app, loadState, applyTheme, toast, update } from './ui/state';
+import { isNativeApp } from './ui/native';
+import { installKeyboard, installTapGuard } from './ui/input';
 import './modes';
 
 loadState();
 applyTheme();
 installKeyboard();
+installTapGuard();
 render(<App />, document.getElementById('app')!);
+
+// Zurück-Taste der Android-App: offenen Dialog schließen
+window.rechenwerkBack = () => {
+  if (!app.overlay) return false;
+  app.overlay = null;
+  update();
+  return true;
+};
 
 // iOS Safari aktiviert :active-Zustände nur, wenn ein Touch-Listener registriert ist
 document.addEventListener('touchstart', () => undefined, { passive: true });
 
-// Service Worker nur im Produktions-Build registrieren (Offline-Betrieb)
-if ('serviceWorker' in navigator && import.meta.env.PROD) {
+// Service Worker nur im Produktions-Build registrieren (Offline-Betrieb); die App bringt alle Dateien selbst mit
+if (!isNativeApp() && 'serviceWorker' in navigator && import.meta.env.PROD) {
   const hadController = !!navigator.serviceWorker.controller;
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {

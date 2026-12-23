@@ -1,8 +1,8 @@
 # Rechenwerk
 
-**Wissenschaftlicher Schul-Taschenrechner als installierbare Web-App (PWA).**
-Natural Display, exakte Ergebnisse (Bruch, Wurzel, π), SHIFT/ALPHA-Belegung und zwölf Modi – läuft
-vollständig offline im Browser, ohne Server und ohne Konto.
+**Wissenschaftlicher Schul-Taschenrechner als Android-App (APK) und als installierbare Web-App.**
+Natural Display, exakte Ergebnisse (Bruch, Wurzel, π), SHIFT/ALPHA-Belegung und zwölf Modi – in Schwarz und
+Weiß, hell oder dunkel, vollständig offline und ohne Konto.
 
 ![Rechenwerk im Modus Berechnungen](docs/screenshots/berechnungen.png)
 
@@ -12,15 +12,14 @@ vollständig offline im Browser, ohne Server und ohne Konto.
 
 ---
 
-## Am schnellsten aufs Handy
+## Aufs Handy
 
-1. App veröffentlichen (einmalig, siehe [Veröffentlichung](#veröffentlichung)) – am einfachsten:
-   `release/rechenwerk-dist.zip` entpacken und den Ordner auf <https://app.netlify.com/drop> ziehen.
-2. Die angezeigte Adresse auf dem Handy öffnen.
-3. **iPhone/iPad:** in **Safari** öffnen → **Teilen** (Quadrat mit Pfeil) → **„Zum Home-Bildschirm“** → Hinzufügen.
-   **Android:** in **Chrome** öffnen → Menü **⋮** → **„App installieren“** (bzw. „Zum Startbildschirm hinzufügen“).
+**Android (App):** auf dem Handy unter [Releases](../../releases/latest) die Datei **Rechenwerk.apk** antippen,
+herunterladen und öffnen. Beim ersten Mal fragt Android, ob der Browser Apps installieren darf – erlauben.
+Neue Versionen genauso installieren; Verlauf, Variablen und Einstellungen bleiben erhalten. Läuft ab Android 8.
 
-Danach startet Rechenwerk wie eine normale App im Vollbild und funktioniert auch ohne Internet.
+**iPhone/iPad oder ohne Installation:** die Web-Version in Safari bzw. im Browser öffnen, siehe
+[Installation der Web-App](#installation-der-web-app).
 
 ---
 
@@ -28,14 +27,15 @@ Danach startet Rechenwerk wie eine normale App im Vollbild und funktioniert auch
 
 ### Bedienung und Display
 
-- **Eigene Bildschirmtastatur** (kein System-Keyboard) mit **SHIFT**- (gelb) und **ALPHA**-Zweitbelegung
-  (violett), klein über den Tasten beschriftet.
+- **Eigene Bildschirmtastatur** (kein System-Keyboard) mit **SHIFT**- und **ALPHA**-Zweitbelegung,
+  klein über den Tasten beschriftet (links SHIFT, rechts in Grau ALPHA).
 - **Natural Display:** Brüche übereinander, Wurzeln, Potenzen, Beträge, Integrale, Summen und Produkte;
   der Cursor bewegt sich mit ◀ ▶ ▲ ▼ durch die Struktur, Antippen setzt ihn direkt.
 - **Exakte Ergebnisse** als Bruch, Wurzelausdruck oder π-Vielfaches; **S⇔D** schaltet auf Dezimal um,
   **SHIFT + S⇔D** auf gemischte Brüche.
 - **Verlauf:** frühere Eingaben mit ▲ zurückholen, bearbeiten und neu berechnen (oder antippen).
 - **Ans**, **PreAns**, Variablen **A–F, x, y, z, M** mit **STO/RCL**, **M+ / M−**.
+- **Hell/Dunkel** wechselt der Halbkreis oben rechts.
 - **MENU** (oben links) öffnet die Modus-Auswahl, das Zahnrad die **Einstellungen**:
   DEG/RAD/GRA, Norm 1/2 · Fix · Sci, Dezimalkomma oder -punkt, Ergebnisformat exakt/dezimal,
   Brüche unecht/gemischt, komplexe Ergebnisse a+bi oder r∠θ, Dark/Light, Haptik, Zurücksetzen.
@@ -127,7 +127,22 @@ npx playwright install chromium
 
 ---
 
-## Veröffentlichung
+## Android-App bauen
+
+`android/` enthält eine kleine Kotlin-App, die den Web-Build aus `dist/` komplett in die APK packt und im
+Vollbild anzeigt. Sie hat keine Internet-Berechtigung.
+
+Der Workflow `.github/workflows/apk.yml` testet und baut bei jedem Push. Auf dem Standard-Branch legt er
+daraus ein Release mit `Rechenwerk.apk` an. Für eine neue Version die Versionsnummer in `package.json` erhöhen.
+
+`android/signing/rechenwerk.keystore` liegt absichtlich offen im Repository, damit jeder Build gleich signiert
+ist und sich über die alte Version installieren lässt. Die Signatur beweist deshalb nicht, von wem eine APK
+stammt – Rechenwerk nur aus diesem Repository laden. Für den Play Store bräuchte es einen eigenen, geheimen
+Schlüssel.
+
+---
+
+## Veröffentlichung der Web-Version
 
 Der Build verwendet **relative Pfade**. Derselbe Ordner `dist/` funktioniert deshalb unverändert unter
 GitHub Pages (`https://<name>.github.io/<repo>/`), bei Netlify und in jedem anderen Unterverzeichnis.
@@ -152,7 +167,7 @@ Veröffentlicht wird nur vom Standard-Branch des Repositorys; auf anderen Branch
 
 ---
 
-## Installation auf dem Handy
+## Installation der Web-App
 
 ### iPhone / iPad
 
@@ -162,6 +177,8 @@ Veröffentlicht wird nur vom Standard-Branch des Repositorys; auf anderen Branch
 4. Rechenwerk über das neue Symbol starten – die App läuft im Vollbild und offline.
 
 ### Android
+
+Empfohlen ist die APK (siehe [oben](#aufs-handy)). Die Web-Version geht auch:
 
 1. Die Adresse der App in **Chrome** öffnen.
 2. Menü **⋮** antippen → **„App installieren“** (je nach Version „Zum Startbildschirm hinzufügen“)
@@ -207,6 +224,7 @@ src/editor/    Modell und Darstellung des 2D-Formeleditors (Natural Display)
 src/ui/        App-Gerüst, Bildschirmtastatur, Dialoge, Zustand und Speicherung
 src/modes/     die zwölf Modi
 src/styles/    Design (dunkles und helles Thema)
+android/       Android-App um den Web-Build
 tests/unit/    Unit-Tests des Rechenkerns und des Editors (Vitest)
 tests/e2e/     End-to-End-Tests auf Handy-Formaten (Playwright)
 public/        Manifest und Icons
