@@ -3,6 +3,7 @@ sys.path.insert(0, 'ci')
 from lib import *
 api = int(sys.argv[1]); P = 'io.github.omxga.rechenwerk'; A = f'r{api}-'
 print(subprocess.run(['adb', 'install', '-r', 'android/app/build/outputs/apk/release/app-release.apk'], capture_output=True, text=True).stdout)
+sh('settings put global hide_error_dialogs 1'); time.sleep(40)
 start = f'am start -W -n {P}/.MainActivity'
 print(sh('dumpsys package com.google.android.webview | grep versionName | head -2'))
 print(sh(start)); time.sleep(12); shot(A+'01-start')
