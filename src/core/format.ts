@@ -5,7 +5,7 @@ import { Real, rAbs, rSign, primeFactors, type AngleUnit } from './real';
 import { type Scalar, cAbs, cArg } from './values';
 import { type MRow, tok, toks, tpl } from './mathtree';
 
-export type NumMode = 'norm1' | 'norm2' | 'fix' | 'sci' | 'eng';
+export type NumMode = 'norm1' | 'norm2' | 'fix' | 'sci';
 
 export interface NumFormat {
   mode: NumMode;
@@ -127,13 +127,6 @@ export interface DecParts {
   exp: number | null;
 }
 
-/** Technische Schreibweise: Mantisse von 1 bis 999,…, Exponent durch 3 teilbar. */
-function engParts(s: Sci): { neg: boolean; mant: string; exp: number } {
-  const m = roundSig(s, 10);
-  const exp = Math.floor(m.exp / 3) * 3;
-  return { neg: m.neg, mant: plain({ ...m, exp: m.exp - exp }, null), exp };
-}
-
 /** Zerlegt eine Zahl gemäß Anzeigeformat in Vorzeichen, Mantisse und Exponent. */
 export function decimalParts(r: Real, fmt: NumFormat): DecParts {
   const s = toSci(r);
@@ -153,11 +146,6 @@ export function decimalParts(r: Real, fmt: NumFormat): DecParts {
       if (s.zero) return { neg: false, mant: mantissa({ ...s, digits: '0' }, n), exp: 0 };
       const m = roundSig(s, n);
       return { neg: m.neg, mant: mantissa(m, n), exp: m.exp };
-    }
-    case 'eng': {
-      if (s.zero) return { neg: false, mant: '0', exp: null };
-      const e = engParts(s);
-      return e.exp === 0 ? { ...e, exp: null } : e;
     }
     default: {
       if (s.zero) return { neg: false, mant: '0', exp: null };
@@ -218,32 +206,6 @@ export function decimalRow(r: Real, fmt: NumFormat): MRow {
   if (p.exp !== null) {
     row.push(tok('×'), tok('1'), tok('0'), tpl('pow', toks(String(p.exp))));
   }
-  return row;
-}
-
-/** SI-Vorsätze, die sich eingeben lassen (Kennung @si_…), nach Größe geordnet. */
-export const SI_PREFIXES: Array<{ id: string; label: string; name: string; exp: number }> = [
-  { id: 'si_f', label: 'f', name: 'Femto', exp: -15 },
-  { id: 'si_p', label: 'p', name: 'Piko', exp: -12 },
-  { id: 'si_n', label: 'n', name: 'Nano', exp: -9 },
-  { id: 'si_u', label: 'µ', name: 'Mikro', exp: -6 },
-  { id: 'si_m', label: 'm', name: 'Milli', exp: -3 },
-  { id: 'si_k', label: 'k', name: 'Kilo', exp: 3 },
-  { id: 'si_M', label: 'M', name: 'Mega', exp: 6 },
-  { id: 'si_G', label: 'G', name: 'Giga', exp: 9 },
-  { id: 'si_T', label: 'T', name: 'Tera', exp: 12 },
-];
-
-/** Technische Schreibweise eines Ergebnisses, wahlweise mit SI-Vorsatz: 47×10³ oder 47 k. */
-export function engRow(r: Real, prefix: boolean): MRow {
-  const s = toSci(r);
-  if (s.zero) return toks('0');
-  const p = engParts(s);
-  const row: MRow = p.neg ? [tok('-')] : [];
-  row.push(...toks(p.mant));
-  const si = SI_PREFIXES.find((x) => x.exp === p.exp);
-  if (prefix && si) row.push({ t: 'txt', s: ` ${si.label}` });
-  else if (!prefix || p.exp !== 0) row.push(tok('×'), tok('1'), tok('0'), tpl('pow', toks(String(p.exp))));
   return row;
 }
 

@@ -223,7 +223,7 @@ describe('Variablen, Konstanten, Einheiten', () => {
     expect(dec('$NA')).toBe('6,02214076×10²³');
     expect(dec('$g')).toBe('9,80665');
     expect(dec('$h')).toBe('6,62607015×10⁻³⁴');
-    expect(dec('$me×$c0^2')).toBe('8,187105788×10⁻¹⁴');
+    expect(dec('$me×$c0^2')).toBe('8,187105777×10⁻¹⁴');
   });
   it('Einheitenumrechnung', () => {
     expect(dec('1@in>cm')).toBe('2,54');

@@ -108,9 +108,9 @@ export function App(): VNode {
         </button>
         <button type="button" class="tb-btn tb-icon" data-testid="setup-button" aria-label="Einstellungen" onClick={() => pressAction('setup')}>
           <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8" />
             <path
-              d="M4 8h8M18 8h2M4 16h2M12 16h8M15 5.4a2.6 2.6 0 1 1 0 5.2a2.6 2.6 0 1 1 0-5.2ZM9 13.4a2.6 2.6 0 1 1 0 5.2a2.6 2.6 0 1 1 0-5.2Z"
-              fill="none"
+              d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"
               stroke="currentColor"
               stroke-width="1.8"
               stroke-linecap="round"

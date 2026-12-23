@@ -1,6 +1,5 @@
-/** Physikalische Konstanten (CODATA 2022) und Einheitenumrechnung. */
+/** Physikalische Konstanten (CODATA 2018) und Einheitenumrechnung. */
 import { CalcError } from './errors';
-import { MOLAR_PREFIX, decodeFormula, formulaLabel, molarMass } from './chemistry';
 
 export interface PhysConst {
   id: string;
@@ -19,36 +18,36 @@ export const CONSTANTS: PhysConst[] = [
   { id: 'h', symbol: 'h', name: 'Planck-Konstante', value: 6.62607015e-34, unit: 'J·s', group: 'Universell' },
   { id: 'hbar', symbol: 'ħ', name: 'Reduzierte Planck-Konstante', value: 1.054571817e-34, unit: 'J·s', group: 'Universell' },
   { id: 'G', symbol: 'G', name: 'Gravitationskonstante', value: 6.6743e-11, unit: 'm³/(kg·s²)', group: 'Universell' },
-  { id: 'eps0', symbol: 'ε₀', name: 'Elektrische Feldkonstante', value: 8.8541878188e-12, unit: 'F/m', group: 'Universell' },
-  { id: 'mu0', symbol: 'μ₀', name: 'Magnetische Feldkonstante', value: 1.25663706127e-06, unit: 'N/A²', group: 'Universell' },
-  { id: 'Z0', symbol: 'Z₀', name: 'Wellenwiderstand des Vakuums', value: 376.730313412, unit: 'Ω', group: 'Universell' },
+  { id: 'eps0', symbol: 'ε₀', name: 'Elektrische Feldkonstante', value: 8.8541878128e-12, unit: 'F/m', group: 'Universell' },
+  { id: 'mu0', symbol: 'μ₀', name: 'Magnetische Feldkonstante', value: 1.25663706212e-6, unit: 'N/A²', group: 'Universell' },
+  { id: 'Z0', symbol: 'Z₀', name: 'Wellenwiderstand des Vakuums', value: 376.730313668, unit: 'Ω', group: 'Universell' },
   // Elektromagnetisch
   { id: 'qe', symbol: 'e', name: 'Elementarladung', value: 1.602176634e-19, unit: 'C', group: 'Elektromagnetisch' },
-  { id: 'muB', symbol: 'μB', name: 'Bohrsches Magneton', value: 9.2740100657e-24, unit: 'J/T', group: 'Elektromagnetisch' },
-  { id: 'muN', symbol: 'μN', name: 'Kernmagneton', value: 5.0507837393e-27, unit: 'J/T', group: 'Elektromagnetisch' },
+  { id: 'muB', symbol: 'μB', name: 'Bohrsches Magneton', value: 9.2740100783e-24, unit: 'J/T', group: 'Elektromagnetisch' },
+  { id: 'muN', symbol: 'μN', name: 'Kernmagneton', value: 5.0507837461e-27, unit: 'J/T', group: 'Elektromagnetisch' },
   { id: 'Phi0', symbol: 'Φ₀', name: 'Magnetisches Flussquantum', value: 2.067833848e-15, unit: 'Wb', group: 'Elektromagnetisch' },
   { id: 'G0', symbol: 'G₀', name: 'Leitwertquantum', value: 7.748091729e-5, unit: 'S', group: 'Elektromagnetisch' },
   { id: 'KJ', symbol: 'KJ', name: 'Josephson-Konstante', value: 483597.8484e9, unit: 'Hz/V', group: 'Elektromagnetisch' },
   { id: 'RK', symbol: 'RK', name: 'Von-Klitzing-Konstante', value: 25812.80745, unit: 'Ω', group: 'Elektromagnetisch' },
   // Atom und Kern
-  { id: 'mp', symbol: 'mp', name: 'Ruhemasse des Protons', value: 1.67262192595e-27, unit: 'kg', group: 'Atom und Kern' },
-  { id: 'mn', symbol: 'mn', name: 'Ruhemasse des Neutrons', value: 1.67492750056e-27, unit: 'kg', group: 'Atom und Kern' },
-  { id: 'me', symbol: 'me', name: 'Ruhemasse des Elektrons', value: 9.1093837139e-31, unit: 'kg', group: 'Atom und Kern' },
+  { id: 'mp', symbol: 'mp', name: 'Ruhemasse des Protons', value: 1.67262192369e-27, unit: 'kg', group: 'Atom und Kern' },
+  { id: 'mn', symbol: 'mn', name: 'Ruhemasse des Neutrons', value: 1.67492749804e-27, unit: 'kg', group: 'Atom und Kern' },
+  { id: 'me', symbol: 'me', name: 'Ruhemasse des Elektrons', value: 9.1093837015e-31, unit: 'kg', group: 'Atom und Kern' },
   { id: 'mmu', symbol: 'mμ', name: 'Ruhemasse des Myons', value: 1.883531627e-28, unit: 'kg', group: 'Atom und Kern' },
-  { id: 'a0', symbol: 'a₀', name: 'Bohrscher Radius', value: 5.29177210544e-11, unit: 'm', group: 'Atom und Kern' },
-  { id: 'alpha', symbol: 'α', name: 'Feinstrukturkonstante', value: 0.0072973525643, unit: '', group: 'Atom und Kern' },
-  { id: 're', symbol: 'rₑ', name: 'Klassischer Elektronenradius', value: 2.8179403205e-15, unit: 'm', group: 'Atom und Kern' },
-  { id: 'lambdaC', symbol: 'λc', name: 'Compton-Wellenlänge des Elektrons', value: 2.42631023538e-12, unit: 'm', group: 'Atom und Kern' },
-  { id: 'gammaP', symbol: 'γp', name: 'Gyromagnetisches Verhältnis des Protons', value: 267522187.08, unit: '1/(s·T)', group: 'Atom und Kern' },
-  { id: 'lambdaCp', symbol: 'λcp', name: 'Compton-Wellenlänge des Protons', value: 1.3214098536e-15, unit: 'm', group: 'Atom und Kern' },
-  { id: 'lambdaCn', symbol: 'λcn', name: 'Compton-Wellenlänge des Neutrons', value: 1.31959090382e-15, unit: 'm', group: 'Atom und Kern' },
-  { id: 'Rinf', symbol: 'R∞', name: 'Rydberg-Konstante', value: 10973731.568157, unit: '1/m', group: 'Atom und Kern' },
-  { id: 'mup', symbol: 'μp', name: 'Magnetisches Moment des Protons', value: 1.41060679545e-26, unit: 'J/T', group: 'Atom und Kern' },
-  { id: 'mue', symbol: 'μe', name: 'Magnetisches Moment des Elektrons', value: -9.2847646917e-24, unit: 'J/T', group: 'Atom und Kern' },
-  { id: 'mun', symbol: 'μn', name: 'Magnetisches Moment des Neutrons', value: -9.6623653e-27, unit: 'J/T', group: 'Atom und Kern' },
+  { id: 'a0', symbol: 'a₀', name: 'Bohrscher Radius', value: 5.29177210903e-11, unit: 'm', group: 'Atom und Kern' },
+  { id: 'alpha', symbol: 'α', name: 'Feinstrukturkonstante', value: 7.2973525693e-3, unit: '', group: 'Atom und Kern' },
+  { id: 're', symbol: 'rₑ', name: 'Klassischer Elektronenradius', value: 2.8179403262e-15, unit: 'm', group: 'Atom und Kern' },
+  { id: 'lambdaC', symbol: 'λc', name: 'Compton-Wellenlänge des Elektrons', value: 2.42631023867e-12, unit: 'm', group: 'Atom und Kern' },
+  { id: 'gammaP', symbol: 'γp', name: 'Gyromagnetisches Verhältnis des Protons', value: 2.6752218744e8, unit: '1/(s·T)', group: 'Atom und Kern' },
+  { id: 'lambdaCp', symbol: 'λcp', name: 'Compton-Wellenlänge des Protons', value: 1.32140985539e-15, unit: 'm', group: 'Atom und Kern' },
+  { id: 'lambdaCn', symbol: 'λcn', name: 'Compton-Wellenlänge des Neutrons', value: 1.31959090581e-15, unit: 'm', group: 'Atom und Kern' },
+  { id: 'Rinf', symbol: 'R∞', name: 'Rydberg-Konstante', value: 10973731.56816, unit: '1/m', group: 'Atom und Kern' },
+  { id: 'mup', symbol: 'μp', name: 'Magnetisches Moment des Protons', value: 1.41060679736e-26, unit: 'J/T', group: 'Atom und Kern' },
+  { id: 'mue', symbol: 'μe', name: 'Magnetisches Moment des Elektrons', value: -9.2847647043e-24, unit: 'J/T', group: 'Atom und Kern' },
+  { id: 'mun', symbol: 'μn', name: 'Magnetisches Moment des Neutrons', value: -9.6623651e-27, unit: 'J/T', group: 'Atom und Kern' },
   { id: 'mumu', symbol: 'μμ', name: 'Magnetisches Moment des Myons', value: -4.4904483e-26, unit: 'J/T', group: 'Atom und Kern' },
   // Physikalisch-chemisch
-  { id: 'u', symbol: 'u', name: 'Atomare Masseneinheit', value: 1.66053906892e-27, unit: 'kg', group: 'Physikalisch-chemisch' },
+  { id: 'u', symbol: 'u', name: 'Atomare Masseneinheit', value: 1.6605390666e-27, unit: 'kg', group: 'Physikalisch-chemisch' },
   { id: 'F', symbol: 'F', name: 'Faraday-Konstante', value: 96485.33212, unit: 'C/mol', group: 'Physikalisch-chemisch' },
   { id: 'NA', symbol: 'NA', name: 'Avogadro-Konstante', value: 6.02214076e23, unit: '1/mol', group: 'Physikalisch-chemisch' },
   { id: 'k', symbol: 'k', name: 'Boltzmann-Konstante', value: 1.380649e-23, unit: 'J/K', group: 'Physikalisch-chemisch' },
@@ -66,10 +65,6 @@ export const CONSTANTS: PhysConst[] = [
 const CONST_MAP = new Map(CONSTANTS.map((c) => [c.id, c]));
 
 export function getConstant(id: string): PhysConst {
-  if (id.startsWith(MOLAR_PREFIX)) {
-    const formula = decodeFormula(id.slice(MOLAR_PREFIX.length));
-    return { id, symbol: `M(${formulaLabel(formula)})`, name: 'Molare Masse', value: molarMass(formula), unit: 'g/mol', group: '' };
-  }
   const c = CONST_MAP.get(id);
   if (!c) throw new CalcError('UNDEF', `Die Konstante „${id}“ ist nicht bekannt.`);
   return c;

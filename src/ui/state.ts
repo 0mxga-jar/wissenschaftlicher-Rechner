@@ -64,7 +64,6 @@ export type Overlay =
   | { kind: 'catalog' }
   | { kind: 'const' }
   | { kind: 'conv' }
-  | { kind: 'molar' }
   | { kind: 'hyp' }
   | { kind: 'vars'; purpose: 'sto' | 'rcl' }
   | { kind: 'help' };
@@ -138,7 +137,6 @@ export function formatLabel(): string {
   const s = app.settings;
   if (s.numMode === 'fix') return `Fix ${s.fixDigits}`;
   if (s.numMode === 'sci') return `Sci ${s.sciDigits}`;
-  if (s.numMode === 'eng') return 'Eng';
   return s.numMode === 'norm1' ? 'Norm 1' : 'Norm 2';
 }
 

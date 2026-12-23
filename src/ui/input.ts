@@ -43,9 +43,6 @@ export function pressAction(action: string): void {
     case 'const':
       app.overlay = { kind: 'const' };
       break;
-    case 'molar':
-      app.overlay = { kind: 'molar' };
-      break;
     case 'conv':
       app.overlay = { kind: 'conv' };
       break;
@@ -84,7 +81,6 @@ function hintUnavailable(action: string): void {
     mixedToggle: 'Gemischter Bruch',
     dms: '°′″',
     fact: 'FACT',
-    eng: 'ENG',
   };
   const n = action.startsWith('sto:') ? 'STO' : names[action];
   if (n) toast(`${n} ist in diesem Modus nicht verfügbar.`);

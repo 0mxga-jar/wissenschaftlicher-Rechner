@@ -253,65 +253,6 @@ export function rLog10(a: Real): Real {
   return rLogB(Real.int(10), a);
 }
 
-// ───────────────────────────── Gamma- und Fehlerfunktion ─────────────────────────────
-
-const LANCZOS = [
-  0.99999999999980993, 676.5203681218851, -1259.1392167224028, 771.32342877765313, -176.61502916214059,
-  12.507343278686905, -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7,
-];
-
-/** Γ(x); für natürliche Zahlen exakt (x−1)!, sonst Lanczos-Näherung. */
-export function rGamma(a: Real): Real {
-  if (a.isInt()) {
-    if (a.n <= 0) throw new CalcError('DOMAIN', 'Die Gammafunktion ist für 0, −1, −2, … nicht definiert.');
-    if (a.n <= 171) return rFact(Real.int(a.n - 1));
-    throw new CalcError('OVERFLOW');
-  }
-  const gamma = (x: number): number => {
-    if (x < 0.5) return Math.PI / (Math.sin(Math.PI * x) * gamma(1 - x));
-    const z = x - 1;
-    let s = LANCZOS[0];
-    for (let i = 1; i < LANCZOS.length; i++) s += LANCZOS[i] / (z + i);
-    const t = z + 7.5;
-    // Potenz halbieren, damit t^(z+1/2) nicht vor der Multiplikation mit e^−t überläuft
-    const h = Math.pow(t, (z + 0.5) / 2);
-    return Math.sqrt(2 * Math.PI) * h * Math.exp(-t) * h * s;
-  };
-  return fin(gamma(a.n));
-}
-
-/** erfc für x ≥ 2 als Kettenbruch (behält auch bei winzigen Werten alle Stellen) */
-function erfcTail(x: number): number {
-  let f = 0;
-  for (let k = 120; k >= 1; k--) f = k / 2 / (x + f);
-  return Math.exp(-x * x) / (Math.sqrt(Math.PI) * (x + f));
-}
-function erfSeries(x: number): number {
-  let term = x;
-  let sum = x;
-  for (let n = 1; n < 200 && Math.abs(term) > 1e-18 * Math.abs(sum); n++) {
-    term *= (2 * x * x) / (2 * n + 1);
-    sum += term;
-  }
-  return (2 / Math.sqrt(Math.PI)) * Math.exp(-x * x) * sum;
-}
-
-/** Fehlerfunktion erf(x) */
-export function rErf(a: Real): Real {
-  const x = a.n;
-  if (x === 0) return Real.ZERO;
-  if (Math.abs(x) < 2) return fin(erfSeries(x));
-  return fin(Math.sign(x) * (1 - erfcTail(Math.abs(x))));
-}
-/** Komplementäre Fehlerfunktion erfc(x) = 1 − erf(x) */
-export function rErfc(a: Real): Real {
-  const x = a.n;
-  if (x === 0) return Real.ONE;
-  if (x >= 2) return fin(erfcTail(x));
-  if (x <= -2) return fin(2 - erfcTail(-x));
-  return fin(1 - erfSeries(x));
-}
-
 // ───────────────────────────── Fakultät, Kombinatorik ─────────────────────────────
 
 export function rFact(a: Real): Real {
