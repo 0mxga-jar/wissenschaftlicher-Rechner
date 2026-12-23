@@ -137,8 +137,8 @@ npx playwright install chromium
 `android/` enthält eine kleine Kotlin-App, die den Web-Build aus `dist/` komplett in die APK packt und im
 Vollbild anzeigt. Sie hat keine Internet-Berechtigung.
 
-Der Workflow `.github/workflows/apk.yml` testet und baut bei jedem Push. Ein Tag wie `v2.0.0` erzeugt daraus
-ein Release mit `Rechenwerk.apk`. Die Version steht nur in `package.json`.
+Der Workflow `.github/workflows/apk.yml` testet und baut bei jedem Push. Auf dem Standard-Branch legt er
+daraus ein Release mit `Rechenwerk.apk` an. Für eine neue Version die Versionsnummer in `package.json` erhöhen.
 
 `android/signing/rechenwerk.keystore` liegt absichtlich offen im Repository, damit jeder Build gleich signiert
 ist und sich über die alte Version installieren lässt. Die Signatur beweist deshalb nicht, von wem eine APK
