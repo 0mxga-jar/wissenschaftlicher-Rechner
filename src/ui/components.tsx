@@ -4,7 +4,6 @@ import {
   realRow,
   scalarRow,
   dmsRow,
-  engRow,
   factorRow,
   rowToText,
   hasExactForm,
@@ -54,7 +53,6 @@ export function valueRows(value: Value, form: ResultForm, view: ResultView = 'st
   switch (value.kind) {
     case 'real':
       if (view === 'dms') return { rows: [dmsRow(value)], exact: false };
-      if (view === 'eng' || view === 'si') return { rows: [engRow(value, view === 'si')], exact: isExactShown(value, 'decimal') };
       if (view === 'fact') {
         try {
           return { rows: [factorRow(value)], exact: true };

@@ -7,10 +7,10 @@ Kurzprotokoll der Entscheidungen, die beim Bau von **Rechenwerk** autonom getrof
   Gehäuse-Nachbildungen anderer Hersteller; nur die *Funktionsweise* (Natural Display, Modi-Menü,
   SHIFT/ALPHA) orientiert sich an üblichen Oberstufen-Schulrechnern.
 - Ein separater Frontend-Design-Skill war in der Arbeitsumgebung nicht verfügbar; das Design folgt
-  daher eigenen Leitlinien (dunkles Standard-Theme, IBM Plex Sans/Mono, große Touch-Flächen).
-- **Seit 2.0 nur noch Schwarz, Weiß und Grau.** Tastengruppen unterscheiden sich in der Helligkeit, „=“ ist die
-  einzige voll gefüllte Taste. Wo vorher Farbe Bedeutung trug, übernimmt die Form: SHIFT durchgezogen und
-  links, ALPHA gestrichelt, grau und rechts; Fehler mit kräftigem Rahmen.
+  daher eigenen Leitlinien (dunkles Standard-Theme, abgesetztes Display, IBM Plex Sans/Mono, gruppierte
+  Tasten, große Touch-Flächen).
+- **Seit 2.0 nur noch Schwarz, Weiß und Grau.** Aufbau und Form sind unverändert, ausgetauscht wurden die
+  Farbwerte. Tastengruppen unterscheiden sich in der Helligkeit, „=“ ist die einzige voll gefüllte Taste.
 
 ## Technik
 - **Vite + TypeScript + Preact** (3 kB) für die Oberfläche; keine Server-Komponente.
@@ -43,9 +43,7 @@ Kurzprotokoll der Entscheidungen, die beim Bau von **Rechenwerk** autonom getrof
 - Zahlbereich: voller `double`-Bereich (bis ca. 1,8·10³⁰⁸); Fakultät bis 170!.
 - `0^0` und `tan 90°` sind Fehler („Mathematischer Fehler“), fehlende schließende Klammern am Ende
   werden ergänzt.
-- Physikalische Konstanten nach **CODATA 2022** (seit 2.0; mit den Werten aus SciPy abgeglichen).
-- ENG ist eine Ansicht des Ergebnisses (Zehnerpotenz → SI-Vorsatz → normal), „Eng“ in den Einstellungen das
-  dauerhafte Zahlenformat. SI-Vorsätze binden wie eine Potenz: `1/2k` = 1/2000.
+- Physikalische Konstanten nach **CODATA 2018**.
 - Basis-N rechnet mit vorzeichenbehafteten 32-Bit-Ganzzahlen (Zweierkomplement) in allen Basen.
 - SOLVE: Newton-Verfahren ab Startwert, mit automatischen Ausweichstrategien (weitere Startwerte,
   Vorzeichenwechsel-Suche + Bisektion), wenn Newton nicht konvergiert.
@@ -57,7 +55,7 @@ Kurzprotokoll der Entscheidungen, die beim Bau von **Rechenwerk** autonom getrof
 - **MENU und Einstellungen in der Kopfzeile**, Statusanzeigen (DEG/RAD/GRA, Zahlenformat, M, SHIFT/ALPHA)
   im Display wie bei einem echten Rechner. Antippen von „DEG“ schaltet die Winkeleinheit direkt um.
 - **Tastenlayout** eigenständig: Steuerzeile (SHIFT, ALPHA, Cursor), vier Funktionszeilen, Ziffernblock
-  mit DEL/AC und Operatoren rechts. SHIFT-Belegung links, ALPHA-Belegung rechts über der Taste.
+  mit DEL/AC und Operatoren rechts. SHIFT-Belegung links, ALPHA-Belegung rechts in Grau.
 - **Kontextleiste** über der Tastatur mit den Zusatzfunktionen des jeweiligen Modus (z. B. i und ∠,
   MatA…MatD, and/or/xor, Summe/Mittel) – so bleibt die Tastatur in allen Modi gleich.
 - **Formular-Modi** (Matrizen-Editor, Statistik, Verteilungen, Gleichungen, Ungleichungen, Verhältnis,
@@ -68,7 +66,7 @@ Kurzprotokoll der Entscheidungen, die beim Bau von **Rechenwerk** autonom getrof
 - **hyp** öffnet eine kleine Auswahl der sechs Hyperbelfunktionen.
 - In der **Tabellenkalkulation** springt „=“ nach unten, in allen anderen Formularen zum nächsten Feld.
 - **Querformat:** Display links, Tastatur (Funktions- und Ziffernblock nebeneinander) rechts.
-- Der Graph der Wertetabelle zeichnet f durchgezogen mit vollen und g gestrichelt mit hohlen Punkten, dazu
+- Der Graph der Wertetabelle zeichnet f durchgezogen und g grau gestrichelt, dazu
   Legende, Ablesen per Fingertipp und die Wertetabelle als gleichwertige Tabellenansicht.
 
 ## Lieferung
@@ -83,7 +81,7 @@ Kurzprotokoll der Entscheidungen, die beim Bau von **Rechenwerk** autonom getrof
   identischer Breite) – eine gepunktete Null wäre im Schulkontext missverständlich.
 
 ## Qualitätssicherung
-- Rund 400 Unit-Tests (Vitest) für Rechenkern, Editor und Bedienlogik; 148 End-to-End-Tests
+- Rund 390 Unit-Tests (Vitest) für Rechenkern, Editor und Bedienlogik; 138 End-to-End-Tests
   (Playwright) auf 375×812 und 412×915 inklusive Layout-Prüfung, Querformat, kleinem Display und
   Offline-Betrieb.
 - Vor dem Abschluss lief eine **unabhängige Code-Durchsicht** mit ausgeführten Stichproben
@@ -100,5 +98,6 @@ Kurzprotokoll der Entscheidungen, die beim Bau von **Rechenwerk** autonom getrof
   - Exakte Wurzelausdrücke werden bei Auslöschung mit 60 Stellen nachgerechnet
     (z. B. √(10¹⁴+1) − 10⁷).
   - STO und M+ setzen Ans; per Schaltfläche gefüllte Matrizen/Vektoren werden mitgespeichert.
-- Die physikalischen Konstanten entsprechen den CODATA-2022-Werten aus SciPy; zusätzlich prüfen 31 Tests
-  ihre gegenseitige Konsistenz (z. B. ħ = h/2π, α = e²/(4πε₀ħc), σ = 2π⁵k⁴/(15h³c²), R∞ = α²mₑc/2h).
+- Die physikalischen Konstanten konnten in der Arbeitsumgebung nicht online gegen die NIST-Tabelle
+  geprüft werden (kein Netzzugriff auf physics.nist.gov). Stattdessen prüfen 31 Tests ihre gegenseitige
+  Konsistenz (z. B. ħ = h/2π, α = e²/(4πε₀ħc), σ = 2π⁵k⁴/(15h³c²), R∞ = α²mₑc/2h).

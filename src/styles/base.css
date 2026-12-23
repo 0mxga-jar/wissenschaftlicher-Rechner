@@ -1,9 +1,9 @@
-/* ───────────── Farbwelt ───────────── */
+/* ───────────── Farbwelt: Schwarz, Weiß und Grau ───────────── */
 :root {
   --font-ui: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
   --font-mono: 'Rechenwerk Mono', 'IBM Plex Mono', 'IBM Plex Sans', ui-monospace, 'SF Mono', Menlo, Consolas, monospace,
     system-ui, sans-serif;
-  --radius: 8px;
+  --radius: 11px;
   --gap: 5px;
   --avail: calc(100vh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
 }
@@ -16,74 +16,78 @@
 :root,
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --bg: #000;
+  --bg: #000000;
   --panel: #161616;
-  --line: #383838;
-  --text: #fff;
-  --muted: #a3a3a3;
-  --disp-top: #000;
-  --disp-bottom: #000;
-  --disp-text: #fff;
-  --disp-muted: #a3a3a3;
-  --disp-line: #383838;
-  --disp-accent: #fff;
-  --disp-chip: #1f1f1f;
-  --key-num: #2b2b2b;
-  --key-num-text: #fff;
-  --key-fn: #131313;
-  --key-fn-text: #fff;
-  --key-op: #474747;
-  --key-op-text: #fff;
-  --key-ctl: #131313;
-  --key-ctl-text: #fff;
-  --key-del: #474747;
-  --key-del-text: #fff;
-  --key-eq: #fff;
-  --key-eq-text: #000;
-  --shift: #fff;
-  --alpha: #a3a3a3;
-  --accent: #fff;
-  --accent-text: #000;
-  --danger: #fff;
-  --sheet: #000;
-  --scrim: rgba(0, 0, 0, 0.72);
+  --line: #333333;
+  --text: #ffffff;
+  --muted: #a0a0a0;
+  --disp-top: #1c1c1c;
+  --disp-bottom: #111111;
+  --disp-text: #ffffff;
+  --disp-muted: #a0a0a0;
+  --disp-line: #333333;
+  --disp-accent: #ffffff;
+  --disp-chip: rgba(255, 255, 255, 0.1);
+  --key-num: #303030;
+  --key-num-text: #ffffff;
+  --key-fn: #1e1e1e;
+  --key-fn-text: #e4e4e4;
+  --key-op: #484848;
+  --key-op-text: #ffffff;
+  --key-ctl: #2a2a2a;
+  --key-ctl-text: #ffffff;
+  --key-del: #484848;
+  --key-del-text: #ffffff;
+  --key-eq: #ffffff;
+  --key-eq-text: #000000;
+  --key-shadow: rgba(0, 0, 0, 0.45);
+  --key-hi: rgba(255, 255, 255, 0.055);
+  --shift: #ffffff;
+  --alpha: #a0a0a0;
+  --accent: #ffffff;
+  --accent-text: #000000;
+  --danger: #ffffff;
+  --sheet: #141414;
+  --scrim: rgba(0, 0, 0, 0.66);
   --statusbar: transparent;
 }
 
 :root[data-theme='light'] {
   color-scheme: light;
-  --bg: #fff;
-  --panel: #f3f3f3;
-  --line: #cfcfcf;
-  --text: #000;
-  --muted: #5c5c5c;
-  --disp-top: #fff;
-  --disp-bottom: #fff;
-  --disp-text: #000;
-  --disp-muted: #5c5c5c;
-  --disp-line: #cfcfcf;
-  --disp-accent: #000;
-  --disp-chip: #ececec;
-  --key-num: #e4e4e4;
-  --key-num-text: #000;
-  --key-fn: #f5f5f5;
-  --key-fn-text: #000;
-  --key-op: #c6c6c6;
-  --key-op-text: #000;
-  --key-ctl: #f5f5f5;
-  --key-ctl-text: #000;
-  --key-del: #c6c6c6;
-  --key-del-text: #000;
-  --key-eq: #000;
-  --key-eq-text: #fff;
-  --shift: #000;
-  --alpha: #5c5c5c;
-  --accent: #000;
-  --accent-text: #fff;
-  --danger: #000;
-  --sheet: #fff;
-  --scrim: rgba(0, 0, 0, 0.4);
-  --statusbar: transparent;
+  --bg: #ffffff;
+  --panel: #f0f0f0;
+  --line: #cccccc;
+  --text: #000000;
+  --muted: #5e5e5e;
+  --disp-top: #ffffff;
+  --disp-bottom: #f2f2f2;
+  --disp-text: #000000;
+  --disp-muted: #5e5e5e;
+  --disp-line: #cccccc;
+  --disp-accent: #000000;
+  --disp-chip: rgba(0, 0, 0, 0.07);
+  --key-num: #f4f4f4;
+  --key-num-text: #000000;
+  --key-fn: #dedede;
+  --key-fn-text: #000000;
+  --key-op: #c2c2c2;
+  --key-op-text: #000000;
+  --key-ctl: #d0d0d0;
+  --key-ctl-text: #000000;
+  --key-del: #c2c2c2;
+  --key-del-text: #000000;
+  --key-eq: #000000;
+  --key-eq-text: #ffffff;
+  --key-shadow: rgba(0, 0, 0, 0.24);
+  --key-hi: rgba(255, 255, 255, 0.6);
+  --shift: #000000;
+  --alpha: #6a6a6a;
+  --accent: #000000;
+  --accent-text: #ffffff;
+  --danger: #000000;
+  --sheet: #ffffff;
+  --scrim: rgba(0, 0, 0, 0.45);
+  --statusbar: #000000;
 }
 
 /* ───────────── Grundlayout ───────────── */
@@ -104,6 +108,7 @@ html {
   width: 100%;
   overflow: hidden;
 }
+/* iOS (Standalone): Bereich hinter der Statusleiste dunkel halten, damit Uhr und Akku lesbar bleiben */
 body::before {
   content: '';
   position: fixed;
@@ -187,7 +192,7 @@ p {
   border: 1px solid var(--line);
   font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
   transition: background 0.15s, transform 0.08s;
 }
 .tb-btn:active {
@@ -201,11 +206,11 @@ p {
   width: 34px;
   padding: 0;
   justify-content: center;
+  color: var(--muted);
 }
 .tb-icon.on {
-  background: var(--text);
-  border-color: var(--text);
-  color: var(--bg);
+  color: var(--accent);
+  border-color: var(--accent);
 }
 .tb-title {
   flex: 1;
@@ -222,14 +227,24 @@ p {
   grid-area: display;
   min-height: 0;
   margin: 0 8px;
-  background: var(--bg);
+  border-radius: 16px;
+  background: linear-gradient(180deg, var(--disp-top), var(--disp-bottom));
   color: var(--disp-text);
-  border-top: 1px solid var(--disp-line);
-  border-bottom: 1px solid var(--disp-line);
+  border: 1px solid var(--disp-line);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    inset 0 -18px 30px -24px rgba(0, 0, 0, 0.5),
+    0 6px 18px -10px rgba(0, 0, 0, 0.6);
   overflow: hidden;
   display: flex;
   flex-direction: column;
   position: relative;
+}
+:root[data-theme='light'] .display {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    inset 0 -14px 26px -22px rgba(0, 0, 0, 0.25),
+    0 4px 14px -10px rgba(0, 0, 0, 0.35);
 }
 
 .statusline {
@@ -263,13 +278,12 @@ p {
   color: var(--disp-text);
 }
 .st-shift {
-  background: var(--text);
+  background: var(--shift);
   color: var(--bg);
 }
 .st-alpha {
-  background: transparent;
-  box-shadow: inset 0 0 0 1.5px var(--text);
-  color: var(--text);
+  background: var(--alpha);
+  color: var(--bg);
 }
 
 /* ───────────── Kontextleiste ───────────── */
@@ -300,8 +314,6 @@ p {
   white-space: nowrap;
   transition: background 0.12s, transform 0.08s, border-color 0.12s;
 }
-.chip sup,
-.chip sub,
 .cat-label sup,
 .cat-label sub {
   font-size: 0.7em;
@@ -398,15 +410,16 @@ p {
 }
 .sec-shift {
   color: var(--shift);
+  opacity: 0.85;
 }
 .sec-alpha {
   color: var(--alpha);
-  font-weight: 500;
+  opacity: 0.85;
   margin-left: auto;
 }
+.is-shift .sec-shift,
 .is-alpha .sec-alpha {
-  color: var(--text);
-  font-weight: 600;
+  opacity: 1;
 }
 .is-shift .sec-alpha,
 .is-alpha .sec-shift {
@@ -427,12 +440,16 @@ p {
   border-radius: var(--radius);
   background: var(--key-fn);
   color: var(--key-fn-text);
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 500;
   line-height: 1;
+  box-shadow:
+    inset 0 1px 0 var(--key-hi),
+    0 2px 0 var(--key-shadow);
   transition:
     transform 0.07s ease-out,
-    background 0.12s,
+    filter 0.12s,
+    box-shadow 0.07s,
     opacity 0.15s;
   position: relative;
   overflow: hidden;
@@ -443,21 +460,25 @@ p {
   position: absolute;
   inset: -13px -2px -2px;
 }
-/* gedrückt: Taste kehrt sich um */
 .key:active,
 .key.pressed {
-  transform: scale(0.97);
-  background: var(--text);
-  color: var(--bg);
-  transition-duration: 0s;
+  transform: translateY(2px) scale(0.985);
+  filter: brightness(1.35);
+  box-shadow:
+    inset 0 1px 0 var(--key-hi),
+    0 0 0 var(--key-shadow);
 }
+:root[data-theme='light'] .key:active,
+:root[data-theme='light'] .key.pressed {
+  filter: brightness(0.9);
+}
+/* Weiß wird nicht heller und Schwarz nicht dunkler: „=“ braucht beim Drücken einen eigenen Ton */
 .k-eq:active,
 .k-eq.pressed {
-  background: var(--key-op);
-  color: var(--key-op-text);
+  background: #8c8c8c;
 }
 .key.dim {
-  opacity: 0.35;
+  opacity: 0.45;
 }
 .key-label {
   pointer-events: none;
@@ -509,26 +530,26 @@ p {
   background: var(--key-fn);
   color: var(--muted);
 }
-/* SHIFT: durchgezogener Rand und kräftige Beschriftung links, ALPHA: gestrichelt und grau rechts */
 .k-mod-shift,
 .k-mod-alpha {
   background: transparent;
+  box-shadow: inset 0 0 0 1.5px currentColor;
   font-size: 11.5px;
   font-weight: 600;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
 }
 .k-mod-shift {
   color: var(--shift);
-  border: 1.5px solid var(--shift);
 }
 .k-mod-alpha {
   color: var(--alpha);
-  border: 1.5px dashed var(--alpha);
 }
-.k-mod-shift.active,
+.k-mod-shift.active {
+  background: var(--shift);
+  color: var(--bg);
+}
 .k-mod-alpha.active {
-  background: var(--text);
-  border: 1.5px solid var(--text);
+  background: var(--alpha);
   color: var(--bg);
 }
 .ki-tri {
@@ -604,6 +625,7 @@ i {
   font-size: 13.5px;
   font-weight: 500;
   text-align: center;
+  box-shadow: 0 10px 30px -8px rgba(0, 0, 0, 0.6);
   z-index: 60;
   animation: toast-in 0.2s ease-out;
 }

@@ -67,7 +67,7 @@ function View(): VNode {
 }
 
 function onKey(action: string): boolean {
-  if (['std', 'mixedToggle', 'dms', 'fact', 'eng', 'calc', 'solve', 'mplus', 'mminus'].includes(action)) return false;
+  if (['std', 'mixedToggle', 'dms', 'fact', 'calc', 'solve', 'mplus', 'mminus'].includes(action)) return false;
   if (action.startsWith('sto:')) return false;
   return session.key(action);
 }

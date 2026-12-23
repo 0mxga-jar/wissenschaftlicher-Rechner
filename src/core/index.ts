@@ -7,7 +7,6 @@ export * from './values';
 export * from './parser';
 export * from './evaluator';
 export * from './calculus';
-export * from './chemistry';
 export * from './constants';
 export * from './format';
 export * from './mathtree';

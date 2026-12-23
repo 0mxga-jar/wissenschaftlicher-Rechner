@@ -1,6 +1,6 @@
 # Rechenwerk
 
-**Wissenschaftlicher Taschenrechner als Android-App (APK) und als Web-App.**
+**Wissenschaftlicher Schul-Taschenrechner als Android-App (APK) und als installierbare Web-App.**
 Natural Display, exakte Ergebnisse (Bruch, Wurzel, π), SHIFT/ALPHA-Belegung und zwölf Modi – in Schwarz und
 Weiß, hell oder dunkel, vollständig offline und ohne Konto.
 
@@ -33,13 +33,11 @@ Neue Versionen genauso installieren; Verlauf, Variablen und Einstellungen bleibe
   der Cursor bewegt sich mit ◀ ▶ ▲ ▼ durch die Struktur, Antippen setzt ihn direkt.
 - **Exakte Ergebnisse** als Bruch, Wurzelausdruck oder π-Vielfaches; **S⇔D** schaltet auf Dezimal um,
   **SHIFT + S⇔D** auf gemischte Brüche.
-- **ENG** (SHIFT + ×10ˣ) zeigt Ergebnisse mit Zehnerpotenzen in Dreierschritten, nochmal gedrückt mit
-  SI-Vorsatz (47×10³ → 47 k). ALPHA + Ziffer gibt Vorsätze ein, von 1 = f bis 9 = T der Größe nach.
-- **Hell/Dunkel** mit dem Halbkreis oben rechts.
 - **Verlauf:** frühere Eingaben mit ▲ zurückholen, bearbeiten und neu berechnen (oder antippen).
 - **Ans**, **PreAns**, Variablen **A–F, x, y, z, M** mit **STO/RCL**, **M+ / M−**.
-- **MENU** (oben links) öffnet die Modus-Auswahl, die Regler oben rechts die **Einstellungen**:
-  DEG/RAD/GRA, Norm 1/2 · Fix · Sci · Eng, Dezimalkomma oder -punkt, Ergebnisformat exakt/dezimal,
+- **Hell/Dunkel** wechselt der Halbkreis oben rechts.
+- **MENU** (oben links) öffnet die Modus-Auswahl, das Zahnrad die **Einstellungen**:
+  DEG/RAD/GRA, Norm 1/2 · Fix · Sci, Dezimalkomma oder -punkt, Ergebnisformat exakt/dezimal,
   Brüche unecht/gemischt, komplexe Ergebnisse a+bi oder r∠θ, Dark/Light, Haptik, Zurücksetzen.
 - **KAT** öffnet den Katalog aller Funktionen, **SHIFT + KAT** die physikalischen Konstanten,
   **ALPHA + KAT** die Einheitenumrechnung. Die **Kontextleiste** über der Tastatur bietet je Modus
@@ -51,7 +49,7 @@ Neue Versionen genauso installieren; Verlauf, Variablen und Einstellungen bleibe
 
 | Nr. | Modus | Inhalt |
 | --- | --- | --- |
-| 1 | **Berechnungen** | Grundrechenarten, Trigonometrie inkl. Umkehr- und Hyperbelfunktionen, sec/csc/cot, log/ln/log₂/eˣ/10ˣ, Γ, erf/erfc, n!, nPr, nCr, Zufallszahlen, Primfaktorzerlegung (FACT), ggT/kgV, Division mit Rest, Grad-Minuten-Sekunden, numerische Ableitung und Integration, Σ und Π, **CALC**, **SOLVE** (Newton-Verfahren mit Startwert), 42 physikalische Konstanten (CODATA 2022), **molare Massen** aus Summenformeln wie Ca(OH)₂, Umrechnung zwischen 58 Einheiten in 10 Größenarten |
+| 1 | **Berechnungen** | Grundrechenarten, Trigonometrie inkl. Umkehr- und Hyperbelfunktionen, log/ln/eˣ/10ˣ, n!, nPr, nCr, Zufallszahlen, Primfaktorzerlegung (FACT), ggT/kgV, Division mit Rest, Grad-Minuten-Sekunden, numerische Ableitung und Integration, Σ und Π, **CALC**, **SOLVE** (Newton-Verfahren mit Startwert), 42 physikalische Konstanten (CODATA 2018), Umrechnung zwischen 58 Einheiten in 10 Größenarten |
 | 2 | **Komplexe Zahlen** | Rechnen in a+bi und Polarform r∠θ, Betrag, Argument, konjugiert, Real-/Imaginärteil |
 | 3 | **Basis-N** | DEC/HEX/BIN/OCT (32 Bit), and/or/xor/xnor/Not/Neg, Ergebnis gleichzeitig in allen Basen |
 | 4 | **Matrizen** | MatA–MatD bis 4×4: Addition, Multiplikation, Determinante, Inverse, Transponierte, Potenzen, Einheitsmatrix, Zeilenstufenform |
@@ -92,10 +90,7 @@ Neue Versionen genauso installieren; Verlauf, Variablen und Einstellungen bleibe
 | π | e | i |
 | × · ÷ | nPr · nCr | ggT · ÷R |
 | + · − | Pol · Rec | kgV · Int |
-| 0 · , · ×10ˣ · Ans · = | Rnd · Ran# · ENG · % · ≈ | – · RanInt · – · PreAns · – |
-| 7 · 8 · 9 | sec · csc · cot | M · G · T |
-| 4 · 5 · 6 | log₂ · Γ · erf | µ · m · k |
-| 1 · 2 · 3 | M(…) molare Masse · Min · Max | f · p · n |
+| 0 · , · Ans · = | Rnd · Ran# · % · ≈ | – · RanInt · PreAns · – |
 
 Funktionsargumente werden mit **Semikolon** getrennt, z. B. `ggT(12;18)`.
 
@@ -119,7 +114,7 @@ Die App läuft dann unter <http://localhost:5173>. Weitere Befehle:
 | --- | --- |
 | `npm run build` | Typprüfung und Produktions-Build nach `dist/` (inkl. Service Worker) |
 | `npm run preview` | den Build lokal ausliefern (zum Testen der PWA, auch im WLAN vom Handy aus erreichbar) |
-| `npm test` | Unit-Tests des Rechenkerns, des Editors und der Bedienlogik (Vitest, rund 400 Testfälle) |
+| `npm test` | Unit-Tests des Rechenkerns, des Editors und der Bedienlogik (Vitest, rund 390 Testfälle) |
 | `npm run test:e2e` | End-to-End-Tests (Playwright, Handy-Formate 375×812 und 412×915) |
 | `npm run zip` | `dist/` als `release/rechenwerk-dist.zip` verpacken |
 | `npm run icons` | App-Icons aus dem SVG neu erzeugen |
@@ -137,8 +132,8 @@ npx playwright install chromium
 `android/` enthält eine kleine Kotlin-App, die den Web-Build aus `dist/` komplett in die APK packt und im
 Vollbild anzeigt. Sie hat keine Internet-Berechtigung.
 
-Der Workflow `.github/workflows/apk.yml` testet und baut bei jedem Push. Ein Tag wie `v2.0.0` erzeugt daraus
-ein Release mit `Rechenwerk.apk`. Die Version steht nur in `package.json`.
+Der Workflow `.github/workflows/apk.yml` testet und baut bei jedem Push. Auf dem Standard-Branch legt er
+daraus ein Release mit `Rechenwerk.apk` an. Für eine neue Version die Versionsnummer in `package.json` erhöhen.
 
 `android/signing/rechenwerk.keystore` liegt absichtlich offen im Repository, damit jeder Build gleich signiert
 ist und sich über die alte Version installieren lässt. Die Signatur beweist deshalb nicht, von wem eine APK
@@ -216,7 +211,7 @@ Ein Update wird automatisch im Hintergrund geladen und ist beim nächsten Start 
 - **iOS:** Installation nur über Safari; iOS kann den Speicher selten genutzter Web-Apps leeren
   (Verlauf und Variablen gehen dann verloren, die App selbst nicht).
 - Ganz kleine Displays (unter ca. 340 × 600 Punkten) werden eng; im Querformat sind die Tasten kleiner.
-- Physikalische Konstanten nach CODATA 2022, Atommassen nach IUPAC (bei Elementen ohne stabiles Isotop ein langlebiges Isotop).
+- Physikalische Konstanten nach CODATA 2018.
 
 ---
 
